@@ -4,7 +4,7 @@
 ### 🦋 Bhavika Suryawanshi 🦋
 **Computer Science @ University of Virginia**
 
-[LinkedIn](https://www.linkedin.com/in/bhavika-suryawanshi/) · [Portfolio](https://yourwebsite.com) · [Email](mailto:bhavika.bsuryawanshi@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/bhavika-suryawanshi/) · [Portfolio](https://bhavika-s08.github.io/bhavika-s08/) · [Email](mailto:bhavika.bsuryawanshi@gmail.com)
 
 <hr>
 </div>
