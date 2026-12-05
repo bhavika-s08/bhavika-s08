@@ -6,6 +6,9 @@
   <meta name="description" content="Bhavika Suryawanshi, a computer science student at the University of Virginia.">
   <meta name="theme-color" content="#132238">
   <title>About | Bhavika Suryawanshi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&amp;display=swap">
   <style>
     :root {
       color-scheme: dark;
@@ -15,7 +18,7 @@
       --accent: #98bdec;
       --text: #d2d0ce;
       --muted: #b3b1af;
-      --serif: Georgia, "Times New Roman", serif;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
       --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
@@ -28,7 +31,7 @@
       font: clamp(1rem, 1.075vw, 1.375rem)/1.72 var(--sans);
     }
     h1, h2, h3, p { margin: 0; }
-    h1, h2, h3 { font-family: var(--serif); line-height: 1.2; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; }
     a { color: var(--accent); text-underline-offset: .2em; }
     a:hover { color: #c6ddf9; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -46,7 +49,9 @@
 
     .layout { display: grid; grid-template-columns: 22% minmax(0, 1fr); column-gap: 3.4%; align-items: start; padding-block: clamp(2rem, 2.45vw, 3.15rem) 3rem; }
     .portrait {
+      position: relative;
       display: grid;
+      overflow: hidden;
       width: min(11.2vw, 14.4rem);
       min-width: 8rem;
       aspect-ratio: 1;
@@ -59,18 +64,17 @@
       font: clamp(2.5rem, 3vw, 3.85rem)/1 var(--serif);
       letter-spacing: -.04em;
     }
-    img.portrait { display: block; object-fit: cover; }
+    .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .profile-name { font: bold clamp(1.25rem, 1.45vw, 1.85rem)/1.25 var(--serif); }
     .profile-role { margin-top: .32rem; color: var(--muted); font-size: .92em; line-height: 1.55; }
     .profile-links { display: grid; gap: .46em; margin: 1.2em 0 0; padding: 0; color: var(--muted); font-size: .92em; list-style: none; }
     .profile-links li, .profile-links a { display: flex; align-items: center; gap: .6em; }
     .profile-links a { color: var(--text); text-decoration: none; }
     .profile-links a:hover { color: var(--accent); text-decoration: underline; }
-    .icon { display: inline-grid; flex: none; width: 1.12em; height: 1.12em; place-items: center; color: var(--accent); font-weight: 700; line-height: 1; }
+    .icon { flex: none; width: 1.12em; height: 1.12em; color: var(--accent); }
 
     .view h1 { margin-bottom: .55em; font-size: clamp(2.15rem, 2.26vw, 2.9rem); }
     .view:not([hidden]) + .view:not([hidden]) { margin-top: 2.7em; }
-    .bio p + p { margin-top: 1.05em; }
     .bio a { text-decoration: none; }
     .bio a:hover { text-decoration: underline; }
     .about-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1.55em; margin-top: 1.14em; }
@@ -78,31 +82,13 @@
     .about-columns ul { display: grid; gap: .55em; margin: 0; padding: 0; list-style: none; }
     .about-columns span { display: block; color: var(--muted); }
 
-    .project-group { margin-top: 2.45em; }
-    .project-group h2, .record-title { font-size: clamp(1.42rem, 1.65vw, 2.1rem); }
-    .project-group h2 { margin-bottom: .72em; padding-bottom: .26em; border-bottom: 1px solid var(--outline); }
+    .record-title { font-size: clamp(1.42rem, 1.65vw, 2.1rem); }
     .project { padding: 1.25em 1.45em; border: 1px solid var(--outline); border-radius: .8em; font-size: .94em; line-height: 1.63; }
-    .project + .project { margin-top: 1em; }
-    .project.with-figure { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 35%); align-items: start; gap: 1.5em; }
-    .project-figure {
-      display: grid;
-      min-height: 10.85em;
-      margin: 0;
-      padding: 1em .8em;
-      align-content: center;
-      gap: .65em;
-      border-radius: .5em;
-      background: #edf3fc;
-      color: #142942;
-      text-align: center;
-      font-size: .86em;
-      line-height: 1.35;
-    }
-    .figure-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: .45em; }
-    .figure-inputs span { display: grid; align-items: center; padding: .45em .2em; border: 1px solid #8fa9cf; border-radius: .35em; background: #dbe8fa; }
-    .figure-arrow { color: #385c88; font-size: 1.3em; }
+    .project h2 { margin-bottom: .2em; }
+    .project p + p { margin-top: .7em; }
+    .entry-meta { color: var(--muted); font-size: .88em; }
     .record { margin-top: 1.2em; padding-top: .7em; border-top: 1px solid var(--outline); }
-    .record p { margin-top: .45em; }
+    .record p { margin-top: .35em; }
 
     @media (max-width: 1050px) {
       .wrap { width: calc(100% - 72px); }
@@ -118,9 +104,6 @@
       .portrait { grid-row: 1 / 3; align-self: start; width: 100%; min-width: 0; margin: 0; font-size: 2rem; }
       .profile-links { display: flex; gap: .4em 1em; flex-wrap: wrap; margin: 0; }
       .profile-role { margin-top: .24rem; }
-      .project.with-figure { grid-template-columns: minmax(0, 1fr); gap: 1em; }
-      .project-figure { width: min(100%, 19rem); }
-      .project-group { margin-top: 1.7em; }
     }
   </style>
 </head>
@@ -132,23 +115,55 @@
       <nav class="nav" aria-label="Portfolio">
         <a href="#about" data-view="about" aria-current="page">About</a>
         <a href="#projects" data-view="projects">Projects</a>
-        <a href="#publications" data-view="publications">Publications</a>
-        <a href="#awards" data-view="awards">Awards</a>
-        <a href="#service" data-view="service">Service</a>
+        <a href="#experience" data-view="experience">Experience</a>
+        <a href="#skills" data-view="skills">Skills</a>
       </nav>
     </div>
   </header>
 
   <div class="wrap layout">
     <aside class="profile" aria-label="Profile">
-      <img class="portrait" src="image.jpg" alt="Portrait of Bhavika Suryawanshi">
+      <div class="portrait">
+        <span aria-hidden="true">BS</span>
+        <img src="image.jpg" alt="Portrait of Bhavika Suryawanshi" onerror="this.hidden = true">
+      </div>
       <div>
         <p class="profile-name">Bhavika Suryawanshi</p>
         <p class="profile-role">Computer Science Student<br>University of Virginia</p>
       </div>
       <ul class="profile-links">
-        <li><span class="icon" aria-hidden="true">◎</span> Charlottesville, VA</li>
-        <li><a href="https://github.com/bhavika-s08"><span class="icon" aria-hidden="true">↗</span> GitHub</a></li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
+            <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+          Charlottesville, VA
+        </li>
+        <li>
+          <a href="mailto:bhavika.bsuryawanshi@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="m4 7 8 6 8-6"/>
+            </svg>
+            Email
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/bhavika-suryawanshi/">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3Zm-1.5-11.3A1.75 1.75 0 1 1 6.5 4.2a1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-5.4c0-1.3-.5-2-1.6-2-1.2 0-1.9.8-1.9 2V19h-3V9h2.9v1.4a3.3 3.3 0 0 1 2.9-1.6c2.1 0 3.7 1.3 3.7 4Z"/>
+            </svg>
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/bhavika-s08">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>
+            </svg>
+            GitHub
+          </a>
+        </li>
       </ul>
     </aside>
 
@@ -156,68 +171,77 @@
       <section id="about" class="view" aria-labelledby="about-title">
         <h1 id="about-title" tabindex="-1">About</h1>
         <div class="bio">
-          <p>I’m Bhavika, a first-year computer science student at the <a href="https://www.virginia.edu/">University of Virginia</a>. I’m interested in applied machine learning, AI for healthcare, and building software for students. I got into computer science in eighth grade, when our school newspaper moved online and I taught myself how to build its website. Since then, I’ve worked on projects that help people make sense of complicated information, from genetic variants to college credit policies. I also completed the Data Science &amp; AI track in Girls Who Code’s Summer Pathways program, where I explored AI ethics, algorithmic bias, and app development.</p>
-          <p>You can find me on <a href="https://github.com/bhavika-s08">GitHub</a> and read more about what I’m building on my <a href="#projects" data-view="projects">Projects</a> page.</p>
+          <p>I’m Bhavika, a first-year computer science student at the <a href="https://www.virginia.edu/">University of Virginia</a> interested in software engineering and applied machine learning. At UVA’s MAP Lab, I build React Native features for NoComparison, a mental health app for adolescents, and work with researchers and engineers on the design of its activities. I also use MATLAB to analyze how skin and fingers move during touch at the Gerling Touch Lab. Outside the lab, I’m building DocuDreamer, a SwiftUI app that helps students find and organize academic and career opportunities.</p>
         </div>
         <div class="about-columns">
           <div>
             <h2>Interests</h2>
             <ul>
+              <li>Software Engineering</li>
               <li>Applied Machine Learning</li>
-              <li>AI for Healthcare</li>
-              <li>Educational Technology</li>
+              <li>Mobile App Development</li>
             </ul>
           </div>
           <div>
             <h2>Education</h2>
-            <ul><li><strong>Computer Science</strong><span>University of Virginia</span></li></ul>
+            <ul>
+              <li>
+                <strong>B.S. in Computer Science</strong>
+                <span>University of Virginia</span>
+                <span><time datetime="2026-08">August 2026</time> – Expected <time datetime="2030-05">May 2030</time></span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
       <section id="projects" class="view" aria-labelledby="projects-title">
         <h1 id="projects-title" tabindex="-1">Projects</h1>
-        <div class="project-group">
-          <h2>Applied AI in Healthcare</h2>
-          <article class="project with-figure">
-            <p><strong>Genetic Guard.</strong> I built an app that explores how AlphaFold and ClinVar can help people make sense of genetic variants of uncertain significance. It placed second in my county’s AI Innovation Challenge.</p>
-            <figure class="project-figure" aria-label="Genetic Guard uses AlphaFold structure predictions and ClinVar variant records to explore variants of uncertain significance.">
-              <div class="figure-inputs" aria-hidden="true"><span><strong>AlphaFold</strong>Structure predictions</span><span><strong>ClinVar</strong>Variant records</span></div>
-              <div class="figure-arrow" aria-hidden="true">↓</div>
-              <figcaption aria-hidden="true"><strong>Genetic Guard</strong><br>Variant exploration</figcaption>
-            </figure>
-          </article>
-        </div>
-        <div class="project-group">
-          <h2>Tools for Students</h2>
-          <article class="project">
-            <p><strong>Pathwise.</strong> A college planning project for students comparing degree programs and figuring out how AP, IB, and dual-enrollment credits might count toward a degree.</p>
-          </article>
-          <article class="project">
-            <p><strong>The Weekly Workshop.</strong> A newsletter for first-gen and international college students with scholarship deadlines and eligibility notes, tech skills to try, and a UVA coffee chat profile with questions to start a conversation.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="publications" class="view" aria-labelledby="publications-title">
-        <h1 id="publications-title" tabindex="-1">Publications</h1>
-        <p>I’ll add publications here as they become available.</p>
-      </section>
-
-      <section id="awards" class="view" aria-labelledby="awards-title">
-        <h1 id="awards-title" tabindex="-1">Awards</h1>
-        <article class="record">
-          <h2 class="record-title">AI Innovation Challenge</h2>
-          <p>Second place for <a href="#projects" data-view="projects">Genetic Guard</a>.</p>
+        <article class="project">
+          <h2 class="record-title">DocuDreamer</h2>
+          <p class="entry-meta">SwiftUI · <time datetime="2026-09">September 2026</time> – Present</p>
+          <p>I’m building an app for students to explore academic and career opportunities and keep track of the programs they’re interested in. I’m implementing personalized onboarding, profiles, roadmaps, and saved programs, with data persistence so students can pick up where they left off.</p>
         </article>
       </section>
 
-      <section id="service" class="view" aria-labelledby="service-title">
-        <h1 id="service-title" tabindex="-1">Service</h1>
+      <section id="experience" class="view" aria-labelledby="experience-title">
+        <h1 id="experience-title" tabindex="-1">Experience</h1>
         <article class="record">
-          <h2 class="record-title">Data Structures Teaching Assistant</h2>
-          <p>Served as the teaching assistant for my high school’s Data Structures class.</p>
+          <h2 class="record-title">React Native App Developer Intern</h2>
+          <p class="entry-meta">UVA MAP Lab · <time datetime="2026-06">June 2026</time> – Present</p>
+          <p>Develop mood check-ins, emotion-regulation activities, and an analytics dashboard for NoComparison. Advise researchers and engineers on intervention design as a member of the app’s advisory board.</p>
         </article>
+        <article class="record">
+          <h2 class="record-title">Data Analysis Assistant</h2>
+          <p class="entry-meta">Gerling Touch Lab · <time datetime="2026-10">October 2026</time> – Present</p>
+          <p>Use MATLAB, stereo imaging, and Multi-DIC to analyze 3D skin deformation and finger motion during touch. Compare tactile performance across softened and stiffened skin conditions.</p>
+        </article>
+        <article class="record">
+          <h2 class="record-title">Qualitative Research Assistant</h2>
+          <p class="entry-meta">UVA PACT Lab · <time datetime="2025-06">June</time> – <time datetime="2025-08">August 2025</time></p>
+          <p>Used thematic analysis and Delve to study hackathon presentations. Helped develop interview guides and supported participant recruitment and study coordination.</p>
+        </article>
+        <article class="record">
+          <h2 class="record-title">Website Developer</h2>
+          <p class="entry-meta">Soter-Martin Marketing Agency · <time datetime="2025-06">June</time> – <time datetime="2025-08">August 2025</time></p>
+          <p>Built a full-stack website with Flask, Python, HTML, and CSS and designed graphics and interface elements to fit the agency’s branding.</p>
+        </article>
+      </section>
+
+      <section id="skills" class="view" aria-labelledby="skills-title">
+        <h1 id="skills-title" tabindex="-1">Skills</h1>
+        <div class="record">
+          <h2 class="record-title">Languages</h2>
+          <p>Java, SQL, JavaScript, HTML/CSS, Python, C#, MATLAB</p>
+        </div>
+        <div class="record">
+          <h2 class="record-title">Frameworks</h2>
+          <p>React Native, React, Flask, SwiftUI</p>
+        </div>
+        <div class="record">
+          <h2 class="record-title">Developer Tools</h2>
+          <p>Git, IntelliJ IDEA, VS Code, Docker, Figma, SolidWorks</p>
+        </div>
       </section>
     </main>
   </div>
