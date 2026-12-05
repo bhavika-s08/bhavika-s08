@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bhavika Suryawanshi, a computer science student at the University of Virginia.">
+  <meta name="theme-color" content="#132238">
+  <title>About | Bhavika Suryawanshi</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #191a1b;
+      --navy: #132238;
+      --outline: #354b68;
+      --accent: #98bdec;
+      --text: #d2d0ce;
+      --muted: #b3b1af;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: clamp(1rem, 1.075vw, 1.375rem)/1.72 var(--sans);
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.2; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:hover { color: #c6ddf9; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(77.1%, 99rem); margin-inline: auto; }
+    .skip-link { position: absolute; z-index: 3; top: 8px; left: 8px; padding: .35rem .65rem; background: var(--navy); transform: translateY(-150%); }
+    .skip-link:focus { transform: translateY(0); }
+
+    .topbar { background: var(--navy); border-bottom: 1px solid var(--outline); }
+    .topbar-inner { display: flex; align-items: center; gap: clamp(1.25rem, 1.95vw, 2.5rem); min-height: clamp(3.65rem, 4.12vw, 5.25rem); }
+    .wordmark { flex: none; color: var(--text); font: bold clamp(1.2rem, 1.36vw, 1.75rem)/1.2 var(--serif); text-decoration: none; }
+    .nav { display: flex; flex-wrap: wrap; column-gap: clamp(.95rem, 1.3vw, 1.65rem); }
+    .nav a { position: relative; display: block; padding: .4rem 0; color: var(--muted); font-size: .92em; font-weight: 650; text-decoration: none; }
+    .nav a:hover, .nav a[aria-current="page"] { color: var(--text); }
+    .nav a[aria-current="page"]::after { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: #719bd3; content: ""; }
+
+    .layout { display: grid; grid-template-columns: 22% minmax(0, 1fr); column-gap: 3.4%; align-items: start; padding-block: clamp(2rem, 2.45vw, 3.15rem) 3rem; }
+    .portrait {
+      display: grid;
+      width: min(11.2vw, 14.4rem);
+      min-width: 8rem;
+      aspect-ratio: 1;
+      margin-bottom: clamp(.85rem, 1.12vw, 1.45rem);
+      place-items: center;
+      border: 1px solid var(--outline);
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--accent);
+      font: clamp(2.5rem, 3vw, 3.85rem)/1 var(--serif);
+      letter-spacing: -.04em;
+    }
+    img.portrait { display: block; object-fit: cover; }
+    .profile-name { font: bold clamp(1.25rem, 1.45vw, 1.85rem)/1.25 var(--serif); }
+    .profile-role { margin-top: .32rem; color: var(--muted); font-size: .92em; line-height: 1.55; }
+    .profile-links { display: grid; gap: .46em; margin: 1.2em 0 0; padding: 0; color: var(--muted); font-size: .92em; list-style: none; }
+    .profile-links li, .profile-links a { display: flex; align-items: center; gap: .6em; }
+    .profile-links a { color: var(--text); text-decoration: none; }
+    .profile-links a:hover { color: var(--accent); text-decoration: underline; }
+    .icon { display: inline-grid; flex: none; width: 1.12em; height: 1.12em; place-items: center; color: var(--accent); font-weight: 700; line-height: 1; }
+
+    .view h1 { margin-bottom: .55em; font-size: clamp(2.15rem, 2.26vw, 2.9rem); }
+    .view:not([hidden]) + .view:not([hidden]) { margin-top: 2.7em; }
+    .bio p + p { margin-top: 1.05em; }
+    .bio a { text-decoration: none; }
+    .bio a:hover { text-decoration: underline; }
+    .about-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1.55em; margin-top: 1.14em; }
+    .about-columns h2 { margin-bottom: .65em; color: var(--muted); font-size: .78em; letter-spacing: .04em; text-transform: uppercase; }
+    .about-columns ul { display: grid; gap: .55em; margin: 0; padding: 0; list-style: none; }
+    .about-columns span { display: block; color: var(--muted); }
+
+    .project-group { margin-top: 2.45em; }
+    .project-group h2, .record-title { font-size: clamp(1.42rem, 1.65vw, 2.1rem); }
+    .project-group h2 { margin-bottom: .72em; padding-bottom: .26em; border-bottom: 1px solid var(--outline); }
+    .project { padding: 1.25em 1.45em; border: 1px solid var(--outline); border-radius: .8em; font-size: .94em; line-height: 1.63; }
+    .project + .project { margin-top: 1em; }
+    .project.with-figure { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 35%); align-items: start; gap: 1.5em; }
+    .project-figure {
+      display: grid;
+      min-height: 10.85em;
+      margin: 0;
+      padding: 1em .8em;
+      align-content: center;
+      gap: .65em;
+      border-radius: .5em;
+      background: #edf3fc;
+      color: #142942;
+      text-align: center;
+      font-size: .86em;
+      line-height: 1.35;
+    }
+    .figure-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: .45em; }
+    .figure-inputs span { display: grid; align-items: center; padding: .45em .2em; border: 1px solid #8fa9cf; border-radius: .35em; background: #dbe8fa; }
+    .figure-arrow { color: #385c88; font-size: 1.3em; }
+    .record { margin-top: 1.2em; padding-top: .7em; border-top: 1px solid var(--outline); }
+    .record p { margin-top: .45em; }
+
+    @media (max-width: 1050px) {
+      .wrap { width: calc(100% - 72px); }
+      .layout { grid-template-columns: minmax(10.4rem, 22%) minmax(0, 1fr); gap: 2rem; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 36px); }
+      .topbar-inner { display: block; padding-block: .8rem .42rem; }
+      .nav { margin-top: .25rem; }
+      .nav a { font-size: .87rem; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; padding-top: 1.6rem; }
+      .profile { display: grid; grid-template-columns: 5.65rem minmax(0, 1fr); align-items: center; gap: .9rem; }
+      .portrait { grid-row: 1 / 3; align-self: start; width: 100%; min-width: 0; margin: 0; font-size: 2rem; }
+      .profile-links { display: flex; gap: .4em 1em; flex-wrap: wrap; margin: 0; }
+      .profile-role { margin-top: .24rem; }
+      .project.with-figure { grid-template-columns: minmax(0, 1fr); gap: 1em; }
+      .project-figure { width: min(100%, 19rem); }
+      .project-group { margin-top: 1.7em; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="wordmark" href="#about" data-view="about">Bhavika Suryawanshi</a>
+      <nav class="nav" aria-label="Portfolio">
+        <a href="#about" data-view="about" aria-current="page">About</a>
+        <a href="#projects" data-view="projects">Projects</a>
+        <a href="#publications" data-view="publications">Publications</a>
+        <a href="#awards" data-view="awards">Awards</a>
+        <a href="#service" data-view="service">Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <aside class="profile" aria-label="Profile">
+      <!-- To use a headshot, replace this span with an img of class "portrait" and put the photo in docs/. -->
+      <span class="portrait" aria-hidden="true">BS</span>
+      <div>
+        <p class="profile-name">Bhavika Suryawanshi</p>
+        <p class="profile-role">Computer Science Student<br>University of Virginia</p>
+      </div>
+      <ul class="profile-links">
+        <li><span class="icon" aria-hidden="true">◎</span> Charlottesville, VA</li>
+        <li><a href="https://github.com/bhavika-s08"><span class="icon" aria-hidden="true">↗</span> GitHub</a></li>
+      </ul>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <section id="about" class="view" aria-labelledby="about-title">
+        <h1 id="about-title" tabindex="-1">About</h1>
+        <div class="bio">
+          <p>I’m Bhavika, a first-year computer science student at the <a href="https://www.virginia.edu/">University of Virginia</a>. I’m interested in applied machine learning, AI for healthcare, and building software for students. I got into computer science in eighth grade, when our school newspaper moved online and I taught myself how to build its website. Since then, I’ve worked on projects that help people make sense of complicated information, from genetic variants to college credit policies. I also completed the Data Science &amp; AI track in Girls Who Code’s Summer Pathways program, where I explored AI ethics, algorithmic bias, and app development.</p>
+          <p>You can find me on <a href="https://github.com/bhavika-s08">GitHub</a> and read more about what I’m building on my <a href="#projects" data-view="projects">Projects</a> page.</p>
+        </div>
+        <div class="about-columns">
+          <div>
+            <h2>Interests</h2>
+            <ul>
+              <li>Applied Machine Learning</li>
+              <li>AI for Healthcare</li>
+              <li>Educational Technology</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Education</h2>
+            <ul><li><strong>Computer Science</strong><span>University of Virginia</span></li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="view" aria-labelledby="projects-title">
+        <h1 id="projects-title" tabindex="-1">Projects</h1>
+        <div class="project-group">
+          <h2>Applied AI in Healthcare</h2>
+          <article class="project with-figure">
+            <p><strong>Genetic Guard.</strong> I built an app that explores how AlphaFold and ClinVar can help people make sense of genetic variants of uncertain significance. It placed second in my county’s AI Innovation Challenge.</p>
+            <figure class="project-figure" aria-label="Genetic Guard uses AlphaFold structure predictions and ClinVar variant records to explore variants of uncertain significance.">
+              <div class="figure-inputs" aria-hidden="true"><span><strong>AlphaFold</strong>Structure predictions</span><span><strong>ClinVar</strong>Variant records</span></div>
+              <div class="figure-arrow" aria-hidden="true">↓</div>
+              <figcaption aria-hidden="true"><strong>Genetic Guard</strong><br>Variant exploration</figcaption>
+            </figure>
+          </article>
+        </div>
+        <div class="project-group">
+          <h2>Tools for Students</h2>
+          <article class="project">
+            <p><strong>Pathwise.</strong> A college planning project for students comparing degree programs and figuring out how AP, IB, and dual-enrollment credits might count toward a degree.</p>
+          </article>
+          <article class="project">
+            <p><strong>The Weekly Workshop.</strong> A newsletter for first-gen and international college students with scholarship deadlines and eligibility notes, tech skills to try, and a UVA coffee chat profile with questions to start a conversation.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="publications" class="view" aria-labelledby="publications-title">
+        <h1 id="publications-title" tabindex="-1">Publications</h1>
+        <p>I’ll add publications here as they become available.</p>
+      </section>
+
+      <section id="awards" class="view" aria-labelledby="awards-title">
+        <h1 id="awards-title" tabindex="-1">Awards</h1>
+        <article class="record">
+          <h2 class="record-title">AI Innovation Challenge</h2>
+          <p>Second place for <a href="#projects" data-view="projects">Genetic Guard</a>.</p>
+        </article>
+      </section>
+
+      <section id="service" class="view" aria-labelledby="service-title">
+        <h1 id="service-title" tabindex="-1">Service</h1>
+        <article class="record">
+          <h2 class="record-title">Data Structures Teaching Assistant</h2>
+          <p>Served as the teaching assistant for my high school’s Data Structures class.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const views = [...document.querySelectorAll(".view")];
+    const navLinks = [...document.querySelectorAll(".nav a")];
+
+    function showView(focusHeading = false) {
+      const id = window.location.hash.slice(1);
+      if (id === "main") return;
+
+      const selected = views.find((view) => view.id === id) ?? views[0];
+      for (const view of views) view.hidden = view !== selected;
+
+      for (const link of navLinks) {
+        if (link.dataset.view === selected.id) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+
+      const heading = selected.querySelector("h1");
+      document.title = heading.textContent + " | Bhavika Suryawanshi";
+
+      if (focusHeading) {
+        heading.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+    }
+
+    window.addEventListener("hashchange", () => showView(true));
+    showView();
+  </script>
+</body>
+</html>
