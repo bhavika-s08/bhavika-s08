@@ -16,5 +16,8 @@
 🔹 **[NoComparison, UVA MAP Lab & PACT Lab](https://github.com/uvamaplab)**<br>
 full-stack mobile application designed to reduce negative social comparison among youth.
 
+🔹 **[Gerling Touch Lab](https://github.com/GerlingTouchLab)**<br>
+analyzing 3D skin deformation and finger motion during touch using MATLAB and Multi-DIC.
+
 **stack & tools** :<br>
-`Java` · `Python` · `JavaScript` · `Git`
+`Java` · `Python` · `JavaScript` · `Git` · `MATLAB`
