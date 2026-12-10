@@ -63,7 +63,7 @@
     .star span, .moon-link span { position: absolute; top: calc(100% + .35rem); left: 50%; transform: translateX(-50%); white-space: nowrap; color: #dbe2f0; font: italic 300 .98rem/1 var(--serif); letter-spacing: .02em; text-shadow: 0 1px 10px #05070b, 0 0 3px #05070b; transition: color .3s; }
     .star:hover svg, .star:focus-visible svg { transform: scale(1.35) rotate(45deg); filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px #c9d8f5); }
     .star:hover span, .star:focus-visible span, .moon-link:hover span, .moon-link:focus-visible span { color: #fff; }
-    .moon-link { --x: 84%; --y: 17%; width: clamp(3.4rem, 5.6vw, 6rem); aspect-ratio: 1; border-radius: 50%; }
+    .moon-link { --x: 88%; --y: 38%; width: clamp(3.4rem, 5.6vw, 6rem); aspect-ratio: 1; border-radius: 50%; }
     .moon-link img { width: 100%; height: 100%; border-radius: 50%; filter: brightness(1.32) contrast(1.06); box-shadow: 0 0 1.8rem rgba(235, 240, 252, .34), 0 0 5.5rem rgba(210, 222, 248, .18); transition: transform .7s cubic-bezier(.2, .8, .2, 1), box-shadow .7s; }
     .moon-link:hover img, .moon-link:focus-visible img { transform: scale(1.05); box-shadow: 0 0 2.2rem rgba(240, 244, 253, .45), 0 0 6.5rem rgba(210, 222, 248, .26); }
     .moon-link span { top: calc(100% + .6rem); }
@@ -74,22 +74,22 @@
     .nav a { color: #c9d0dd; font-size: .74rem; letter-spacing: .16em; text-transform: lowercase; text-decoration: none; text-shadow: 0 1px 8px #05070b; transition: color .3s; }
     .nav a:hover { color: #fff; }
 
-    .greeting { position: absolute; z-index: 4; left: clamp(1.3rem, 7vw, 7rem); top: clamp(5rem, 20vh, 12.5rem); max-width: 30rem; pointer-events: none; transition: opacity .6s, transform .9s, visibility .6s; }
+    .greeting { position: absolute; z-index: 4; left: clamp(1.3rem, 7vw, 7rem); top: clamp(7rem, 30vh, 17rem); max-width: 30rem; pointer-events: none; transition: opacity .6s, transform .9s, visibility .6s; }
     body.open .greeting { opacity: 0; transform: translateY(8px); visibility: hidden; }
     .greeting a { pointer-events: auto; }
-    .greeting h1 { margin: 1rem 0 1.1rem; font-size: clamp(2.8rem, 5.4vw, 4.7rem); line-height: 1; letter-spacing: -.025em; text-shadow: 0 2px 30px #05070b80; }
+    .greeting h1 { margin: 0 0 1.1rem; font-size: clamp(2.8rem, 5.4vw, 4.7rem); line-height: 1; letter-spacing: -.025em; text-shadow: 0 2px 30px #05070b80; }
     .greeting h1 em { font-style: italic; }
     /* name + a little dictionary entry on hover */
     .name { position: relative; color: var(--mist); pointer-events: auto; cursor: default; text-decoration: underline dotted rgba(182, 207, 208, .3); text-decoration-thickness: 1px; text-underline-offset: .18em; transition: color .4s, text-decoration-color .4s; }
     .name:hover, .name:focus-visible { color: #d3e4e4; text-decoration-color: rgba(182, 207, 208, .6); outline: none; }
-    .def { position: absolute; z-index: 10; left: 0; top: calc(100% + .9rem); width: 16.5rem; display: grid; gap: .3rem; padding: 1.05rem 1.2rem 1.1rem; border: 1px solid rgba(225, 232, 248, .1); border-radius: .7rem; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); font: 300 .85rem/1.5 var(--sans); letter-spacing: 0; text-shadow: none; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .45s, transform .6s cubic-bezier(.2, .8, .2, 1); }
+    .def { position: absolute; z-index: 10; left: 0; top: calc(100% + .7rem); width: 12.5rem; display: grid; gap: .2rem; padding: .75rem .9rem .8rem; border: 1px solid rgba(225, 232, 248, .1); border-radius: .6rem; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); font: 300 .78rem/1.45 var(--sans); letter-spacing: 0; text-shadow: none; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .45s, transform .6s cubic-bezier(.2, .8, .2, 1); }
     .name:hover .def, .name:focus .def { opacity: 1; transform: none; }
-    .def-word { color: var(--mist); font: 400 1.9rem/1.25 "Tiro Devanagari Marathi", var(--serif); }
-    .def-pron { color: var(--muted); font: italic 300 .95rem/1.3 var(--serif); }
-    .def-pron i { color: var(--faint); font-size: .85rem; }
-    .def-mean { margin-top: .35rem; padding-top: .6rem; border-top: 1px solid var(--line); color: #dde3ee; font: italic 300 1.05rem/1.4 var(--serif); }
+    .def-word { color: var(--mist); font: 400 1.35rem/1.25 "Tiro Devanagari Marathi", var(--serif); }
+    .def-pron { color: var(--muted); font: italic 300 .8rem/1.3 var(--serif); }
+    .def-pron i { color: var(--faint); font-size: .75rem; }
+    .def-mean { margin-top: .25rem; padding-top: .45rem; border-top: 1px solid var(--line); color: #dde3ee; font: italic 300 .9rem/1.35 var(--serif); }
     .def-mean::before { content: "✦"; margin-right: .5rem; color: var(--mist); font: normal .5rem/1 var(--sans); opacity: .7; vertical-align: .2em; }
-    .def-origin { color: var(--faint); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; }
+    .def-origin { color: var(--faint); font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; }
     .greeting .tag { max-width: 34ch; text-wrap: balance; color: #d9dfea; font-size: 1rem; line-height: 1.65; text-shadow: 0 1px 14px #05070b; }
     .actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .9rem; margin-top: 1.9rem; }
     .actions .sep { color: var(--faint); font-size: .6rem; }
@@ -198,8 +198,8 @@
       .moon-link { --x: 82%; --y: 50%; }
       .top { flex-direction: column; align-items: flex-start; gap: .6rem; padding-top: 1.1rem; }
       .nav { gap: 1.05rem; } .nav a { font-size: .7rem; letter-spacing: .12em; }
-      .greeting { top: 5.5rem; right: 1.3rem; }
-      .greeting h1 { position: relative; } .name { position: static; } .def { width: min(16.5rem, 100%); }
+      .greeting { top: 7rem; right: 1.3rem; }
+      .greeting h1 { position: relative; } .name { position: static; } .def { width: min(12.5rem, 100%); }
       .greeting h1 { font-size: clamp(2.3rem, 10.5vw, 3.2rem); margin: .4rem 0 .6rem; }
       .greeting .tag { font-size: .92rem; max-width: 30ch; } .actions { margin-top: 1.1rem; }
       .corner { bottom: .9rem; flex-direction: column; font-size: .7rem; }
@@ -222,10 +222,10 @@
         <div class="scene-img" role="img" aria-label="Photograph of snowy mountain peaks under a starry night sky"></div>
         <canvas id="stars" aria-hidden="true"></canvas>
         <svg class="lines" id="lines" aria-hidden="true"><polyline points=""/></svg>
-        <a class="star" id="s-projects" href="#projects" style="--x:44%;--y:19%;--mx:16%;--my:56%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 13.6 10.4 24 12 13.6 13.6 12 24 10.4 13.6 0 12 10.4 10.4Z"/></svg><span>Projects</span></a>
-        <a class="star" id="s-experience" href="#experience" style="--x:53%;--y:34%;--mx:36%;--my:66%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 13.6 10.4 24 12 13.6 13.6 12 24 10.4 13.6 0 12 10.4 10.4Z"/></svg><span>Experience</span></a>
-        <a class="star" id="s-skills" href="#skills" style="--x:62%;--y:15%;--mx:50%;--my:54%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 13.6 10.4 24 12 13.6 13.6 12 24 10.4 13.6 0 12 10.4 10.4Z"/></svg><span>Skills</span></a>
-        <a class="star" id="s-interests" href="#interests" style="--x:70%;--y:33%;--mx:62%;--my:68%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 13.6 10.4 24 12 13.6 13.6 12 24 10.4 13.6 0 12 10.4 10.4Z"/></svg><span>Interests</span></a>
+        <a class="star" id="s-projects" href="#projects" style="--x:46%;--y:21%;--mx:16%;--my:56%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 13.6 10.4 24 12 13.6 13.6 12 24 10.4 13.6 0 12 10.4 10.4Z"/></svg><span>Projects</span></a>
+        <a class="star" id="s-experience" href="#experience" style="--x:59%;--y:43%;--mx:36%;--my:66%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 13.6 10.4 24 12 13.6 13.6 12 24 10.4 13.6 0 12 10.4 10.4Z"/></svg><span>Experience</span></a>
+        <a class="star" id="s-skills" href="#skills" style="--x:69%;--y:18%;--mx:50%;--my:54%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 13.6 10.4 24 12 13.6 13.6 12 24 10.4 13.6 0 12 10.4 10.4Z"/></svg><span>Skills</span></a>
+        <a class="star" id="s-interests" href="#interests" style="--x:75%;--y:58%;--mx:62%;--my:68%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 13.6 10.4 24 12 13.6 13.6 12 24 10.4 13.6 0 12 10.4 10.4Z"/></svg><span>Interests</span></a>
         <a class="moon-link" id="moon" href="#about"><img src="moon.webp" alt="" width="480" height="480"><span>About</span></a>
       </div>
     </div>
@@ -238,8 +238,7 @@
     </header>
 
     <div class="greeting">
-      <p class="eyebrow">Computer science at UVA</p>
-      <h1><em>Hi, I’m</em> <span class="name" tabindex="0" aria-describedby="name-def">Bhavika<span class="def" id="name-def" aria-hidden="true"><span class="def-word" lang="mr">भाविका</span><span class="def-pron">bhā·vi·kā <i>· noun</i></span><span class="def-mean">full of emotion and expression</span><span class="def-origin">Marathi · Hindi</span></span></span>.</h1>
+        <h1><em>Hi, I’m</em> <span class="name" tabindex="0" aria-describedby="name-def">Bhavika<span class="def" id="name-def" aria-hidden="true"><span class="def-word" lang="mr">भाविका</span><span class="def-pron">bhā·vi·kā <i>· noun</i></span><span class="def-mean">full of emotion and expression</span><span class="def-origin">Marathi · Hindi</span></span></span>.</h1>
       <p class="tag">I love building thoughtful digital tools, and I’m exploring where software, data, and medicine meet.</p>
       <div class="actions"><a class="link" href="#projects">See my projects<span class="arr" aria-hidden="true">→</span></a><span class="sep" aria-hidden="true">✦</span><a class="link" href="mailto:bhavika.bsuryawanshi@gmail.com">Say hello</a></div>
     </div>
