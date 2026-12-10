@@ -6,6 +6,8 @@
   <meta name="description" content="Bhavika Suryawanshi, a computer science student at the University of Virginia.">
   <meta name="theme-color" content="#0b0e14">
   <title>Bhavika Suryawanshi | Portfolio</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="sky.webp" as="image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -164,21 +166,8 @@
     .int-block { padding: 1.5rem 0; border-top: 1px solid var(--line); }
     .int-block:last-child { border-bottom: 1px solid var(--line); }
     .int-block h3 { margin-bottom: 1.2rem; }
-    .song { display: flex; align-items: center; gap: 1rem; margin: 0 0 1.6rem; padding: .7rem 1.2rem .7rem .7rem; border: 1px solid var(--line); border-radius: .8rem; background: rgba(4, 6, 10, .38); color: var(--ink); text-decoration: none; transition: border-color .4s, background .4s; }
-    .song:hover { border-color: rgba(205, 217, 242, .24); background: rgba(4, 6, 10, .5); }
-    .cover { flex: none; width: 3.3rem; height: 3.3rem; border-radius: .45rem; object-fit: cover; box-shadow: 0 .4rem 1.2rem #0006; }
-    .song-meta { display: grid; gap: .2rem; min-width: 0; }
-    .song-title { font: italic 300 1.25rem/1.1 var(--serif); }
-    .song-sub { overflow: hidden; color: var(--faint); font-size: .72rem; letter-spacing: .08em; white-space: nowrap; text-overflow: ellipsis; }
-    .eq { display: flex; align-items: flex-end; gap: 2px; height: .8rem; margin-left: .2rem; }
-    .eq i { width: 1.5px; height: 100%; border-radius: 1px; background: #9fb0c8; opacity: .7; transform-origin: bottom; animation: eq 1.6s ease-in-out infinite; }
-    .eq i:nth-child(2) { animation-delay: -.5s; } .eq i:nth-child(3) { animation-delay: -1s; }
-    @keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
-    .song-go { display: flex; align-items: center; gap: .7rem; margin-left: auto; color: var(--muted); font-size: .68rem; letter-spacing: .16em; transition: color .4s; }
-    .song-go svg { width: 1.9rem; height: 1.9rem; transition: transform .5s cubic-bezier(.2, .8, .2, 1), filter .5s; }
-    .song:hover .song-go { color: #fff; } .song:hover .song-go svg { transform: scale(1.06); filter: drop-shadow(0 0 8px rgba(205, 217, 242, .6)); }
-    @media (max-width: 760px) { .song-go span { display: none; } }
-    @media (prefers-reduced-motion: reduce) { .eq i { animation: none; } }
+    .song-frame { margin: 0 0 1.8rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: 1.1rem; background: rgba(4, 6, 10, .38); }
+    .song-frame iframe { display: block; width: 100%; height: 80px; border: 0; border-radius: 12px; color-scheme: normal; }
     .tracks { --c: #9fb0c8; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; margin: 0; padding: 0; list-style: none; counter-reset: t; }
     .tracks li { counter-increment: t; display: flex; align-items: center; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); color: #dde3ee; font: italic 300 1.2rem/1.2 var(--serif); transition: color .4s; }
     .tracks li::before { content: counter(t, decimal-leading-zero); width: 1.3rem; color: var(--faint); font: 300 .66rem/1 var(--sans); letter-spacing: .14em; }
@@ -374,12 +363,7 @@
       <h1 id="interests-title" tabindex="-1">Interests</h1>
       <section class="int-block" aria-labelledby="music-title">
         <h3 id="music-title">Music</h3>
-        <a class="song" href="https://open.spotify.com/track/4VkEkljlOC5cMbRMhREO5E" target="_blank" rel="noopener" aria-label="Listen to snowfall (Slowed + Reverb) by Øneheart and reidenshi on Spotify">
-          <img class="cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e021f174c80242142ad9306df3b" alt="" width="300" height="300" loading="lazy">
-          <span class="song-meta"><span class="song-title">snowfall</span><span class="song-sub">slowed + reverb · Øneheart, reidenshi</span></span>
-          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="song-go" aria-hidden="true"><span>listen on spotify</span><svg viewBox="0 0 24 24"><path d="M9 7.2v9.6L16.6 12Z" fill="currentColor"/><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width=".9"/></svg></span>
-        </a>
+        <div class="song-frame"><div id="spotify-player"><iframe title="snowfall (Slowed + Reverb) by Øneheart and reidenshi on Spotify" src="https://open.spotify.com/embed/track/4VkEkljlOC5cMbRMhREO5E?utm_source=generator&amp;theme=0" height="80" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div></div>
         <ol class="tracks">
           <li><span class="disc" aria-hidden="true"></span>PinkPantheress</li>
           <li><span class="disc" aria-hidden="true"></span>Don Toliver</li>
@@ -495,8 +479,20 @@
       location.hash = current.dataset.parent ? current.dataset.parent : "home";
     });
 
+    /* ----- snowfall: real Spotify player that starts over when the song ends ----- */
+    window.onSpotifyIframeApiReady = (api) => {
+      api.createController(document.getElementById("spotify-player"), { uri: "spotify:track:4VkEkljlOC5cMbRMhREO5E", width: "100%", height: 80 }, (player) => {
+        let playing = false;
+        player.addListener("playback_update", ({ data }) => {
+          if (!data.isPaused) { playing = true; return; }
+          if (playing && data.duration && (data.position === 0 || data.position >= data.duration - 1000)) { playing = false; player.seek(0); player.play(); }
+        });
+      });
+    };
+
     layout(); sizeStars(); route();
     if (document.fonts) document.fonts.ready.then(layout);
   </script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
