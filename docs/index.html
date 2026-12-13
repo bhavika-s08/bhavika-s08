@@ -199,6 +199,7 @@
     .roll-cover[hidden] { display: none; }
     .roll-cover img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) brightness(.85); transition: transform 1.4s cubic-bezier(.2, .8, .2, 1), filter .8s; }
     .roll-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(5, 7, 11, .75)); }
+    .roll-cover img.sky-top { object-position: center 15%; }
     .roll-cover:hover img, .roll-cover:focus-visible img { transform: scale(1.03); filter: saturate(1) brightness(.95); }
     .roll-cover:focus-visible { outline: 1px solid var(--mist); outline-offset: 3px; }
     .roll-label { position: absolute; z-index: 1; left: 1.4rem; right: 1.4rem; bottom: 1.15rem; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
@@ -323,13 +324,18 @@
       <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       <h1 id="projects-title" tabindex="-1">Projects</h1>
       <div>
+        <!-- DocuDreamer: hidden for now
         <a class="proj" href="#docudreamer"><div class="ph">[PLACEHOLDER]</div><div><p class="eyebrow">iOS app · SwiftUI</p><h2>DocuDreamer</h2><p>An app I’m building to help students find academic and career opportunities and keep track of what they want to pursue.</p><span class="link">View project<span class="arr" aria-hidden="true">→</span></span></div></a>
+        -->
+        <a class="proj" href="#phases"><div class="ph">[PLACEHOLDER]</div><div><p class="eyebrow">Narrative RPG · Unity (C#)</p><h2>Phases</h2><p>A narrative RPG for students transitioning into high school, with journaling-based mechanics that support reflection and emotional skill-building.</p><span class="link">View project<span class="arr" aria-hidden="true">→</span></span></div></a>
+        <!-- Pathwise: hidden for now
         <a class="proj" href="#pathwise"><div class="ph">[PLACEHOLDER]</div><div><p class="eyebrow">Product design · Web prototype</p><h2>Pathwise</h2><p>An interactive concept for first-year students exploring majors and finding introductory classes they might actually want to take.</p><span class="link">View project<span class="arr" aria-hidden="true">→</span></span></div></a>
-        <a class="proj" href="#weekly-workshop"><div class="ph">[PLACEHOLDER]</div><div><p class="eyebrow">Editorial design · ChatGPT Work</p><h2>The Weekly Workshop</h2><p>A weekly digest I made for first-gen and international students navigating college and early career opportunities.</p><span class="link">View project<span class="arr" aria-hidden="true">→</span></span></div></a>
+        -->
       </div>
     </div>
   </section>
 
+  <!-- DocuDreamer case study: hidden for now
   <section class="panel" id="docudreamer" data-parent="projects" role="dialog" aria-modal="true" aria-labelledby="docudreamer-title">
     <div class="sheet">
       <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
@@ -344,7 +350,23 @@
       </div></div>
     </div>
   </section>
+  -->
 
+  <section class="panel" id="phases" data-parent="projects" role="dialog" aria-modal="true" aria-labelledby="phases-title">
+    <div class="sheet">
+      <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      <a class="back" href="#projects"><span aria-hidden="true">← </span>All projects</a>
+      <p class="eyebrow">Narrative RPG · Unity (C#) · <time datetime="2025-08">Aug 2025</time> – <time datetime="2026-04">Apr 2026</time></p>
+      <h1 id="phases-title" tabindex="-1">Phases</h1>
+      <p class="lede">A narrative RPG for students transitioning into high school, with journaling-based mechanics that support reflection and emotional skill-building.</p>
+      <div class="case"><div class="ph">[PLACEHOLDER]</div><div>
+        <section class="story"><h2>The idea</h2><p>Phases is a story-driven game for students starting high school. Journaling is built into the gameplay, so reflection and emotional skill-building happen as part of playing.</p></section>
+        <section class="story"><h2>What I made</h2><p>I developed Phases in Unity with C#. I designed and implemented the game systems, visuals (in Aseprite), music, and narrative content to create a cohesive, immersive experience centered on personal growth.</p></section>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- Pathwise case study: hidden for now
   <section class="panel" id="pathwise" data-parent="projects" role="dialog" aria-modal="true" aria-labelledby="pathwise-title">
     <div class="sheet">
       <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
@@ -359,21 +381,7 @@
       </div></div>
     </div>
   </section>
-
-  <section class="panel" id="weekly-workshop" data-parent="projects" role="dialog" aria-modal="true" aria-labelledby="weekly-workshop-title">
-    <div class="sheet">
-      <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-      <a class="back" href="#projects"><span aria-hidden="true">← </span>All projects</a>
-      <p class="eyebrow">Editorial design · ChatGPT Work</p>
-      <h1 id="weekly-workshop-title" tabindex="-1">The Weekly Workshop</h1>
-      <p class="lede">A weekly digest I made for first-gen and international students navigating college and early career opportunities.</p>
-      <div class="case"><div class="ph">[PLACEHOLDER]</div><div>
-        <section class="story"><h2>The problem</h2><p>New college students may be building their professional networks from scratch. Scholarship eligibility can be especially hard to sort through for students on visas.</p></section>
-        <section class="story"><h2>What I made</h2><p>I built a weekly digest in ChatGPT Work with a tech trend and a skill to try, scholarships with deadlines and eligibility notes, and a UVA coffee chat profile with questions and an opener.</p></section>
-        <section class="story"><h2>Design reflection</h2><p>A useful resource should make the next action obvious. For a scholarship, that means seeing the deadline and eligibility together. For a coffee chat, it means having something specific to say in the first message.</p></section>
-      </div></div>
-    </div>
-  </section>
+  -->
 
   <!-- EXPERIENCE -->
   <section class="panel" id="experience" role="dialog" aria-modal="true" aria-labelledby="experience-title">
@@ -397,7 +405,7 @@
       <p class="lede hint">The glowing ones lead to where I’ve used them.</p>
       <div>
         <article class="skill"><h2>Languages</h2><ul class="inline"><li>Java</li><li>SQL</li><li>JavaScript</li><li><a class="glow" href="#experience" data-spot="exp-soter" title="Website Developer at Soter-Martin">HTML/CSS</a></li><li><a class="glow" href="#experience" data-spot="exp-soter" title="Website Developer at Soter-Martin">Python</a></li><li>C#</li><li><a class="glow" href="#experience" data-spot="exp-gerling" title="Gerling Touch Lab">MATLAB</a></li></ul></article>
-        <article class="skill"><h2>Frameworks</h2><ul class="inline"><li><a class="glow" href="#experience" data-spot="exp-map" title="NoComparison at the MAP Lab">React Native</a></li><li>React</li><li><a class="glow" href="#experience" data-spot="exp-soter" title="Website Developer at Soter-Martin">Flask</a></li><li><a class="glow" href="#docudreamer" data-spot="" title="DocuDreamer">SwiftUI</a></li></ul></article>
+        <article class="skill"><h2>Frameworks</h2><ul class="inline"><li><a class="glow" href="#experience" data-spot="exp-map" title="NoComparison at the MAP Lab">React Native</a></li><li>React</li><li><a class="glow" href="#experience" data-spot="exp-soter" title="Website Developer at Soter-Martin">Flask</a></li><li>SwiftUI</li><!-- link back to #docudreamer when it returns --></ul></article>
         <article class="skill"><h2>Developer Tools</h2><ul class="inline"><li>Git</li><li>IntelliJ IDEA</li><li>VS Code</li><li>Docker</li><li>Figma</li><li>SolidWorks</li></ul></article>
       </div>
     </div>
@@ -425,11 +433,11 @@
       <section class="int-block" aria-labelledby="photo-title">
         <h3 id="photo-title">Photography</h3>
         <div class="roll">
-          <button class="roll-cover" type="button" aria-expanded="false" aria-controls="roll-gallery">
+          <button class="roll-cover" type="button" aria-expanded="false" aria-controls="photo-gallery">
             <img src="photos/cover.jpg" alt="" onerror="this.onerror=null; this.src='sky.webp'">
             <span class="roll-label"><em>photography</em><span>open &rarr;</span></span>
           </button>
-          <div class="roll-gallery" id="roll-gallery" hidden>
+          <div class="roll-gallery" id="photo-gallery" hidden>
             <div class="roll-bar">
               <button class="roll-back" type="button" aria-label="Back to cover">&larr;</button>
               <span class="roll-count" aria-live="polite"></span>
@@ -442,6 +450,30 @@
               <li><figure><div class="shot"><img src="photos/04.jpg" alt="" loading="lazy" onerror="this.remove()"></div><figcaption>untitled</figcaption></figure></li>
               <li><figure><div class="shot"><img src="photos/05.jpg" alt="" loading="lazy" onerror="this.remove()"></div><figcaption>untitled</figcaption></figure></li>
               <li><figure><div class="shot"><img src="photos/06.jpg" alt="" loading="lazy" onerror="this.remove()"></div><figcaption>untitled</figcaption></figure></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="int-block" aria-labelledby="art-title">
+        <h3 id="art-title">Art</h3>
+        <div class="roll">
+          <button class="roll-cover" type="button" aria-expanded="false" aria-controls="art-gallery">
+            <img src="art/cover.jpg" alt="" onerror="this.onerror=null; this.src='sky.webp'; this.classList.add('sky-top')">
+            <span class="roll-label"><em>art</em><span>open &rarr;</span></span>
+          </button>
+          <div class="roll-gallery" id="art-gallery" hidden>
+            <div class="roll-bar">
+              <button class="roll-back" type="button" aria-label="Back to cover">&larr;</button>
+              <span class="roll-count" aria-live="polite"></span>
+              <span class="roll-nav"><button class="roll-prev" type="button" aria-label="Previous piece">&larr;</button><button class="roll-next" type="button" aria-label="Next piece">&rarr;</button></span>
+            </div>
+            <ul class="roll-track" tabindex="0" aria-label="Artwork">
+              <li><figure><div class="shot"><img src="art/01.jpg" alt="" loading="lazy" onerror="this.remove()"></div><figcaption>untitled</figcaption></figure></li>
+              <li><figure><div class="shot"><img src="art/02.jpg" alt="" loading="lazy" onerror="this.remove()"></div><figcaption>untitled</figcaption></figure></li>
+              <li><figure><div class="shot"><img src="art/03.jpg" alt="" loading="lazy" onerror="this.remove()"></div><figcaption>untitled</figcaption></figure></li>
+              <li><figure><div class="shot"><img src="art/04.jpg" alt="" loading="lazy" onerror="this.remove()"></div><figcaption>untitled</figcaption></figure></li>
+              <li><figure><div class="shot"><img src="art/05.jpg" alt="" loading="lazy" onerror="this.remove()"></div><figcaption>untitled</figcaption></figure></li>
+              <li><figure><div class="shot"><img src="art/06.jpg" alt="" loading="lazy" onerror="this.remove()"></div><figcaption>untitled</figcaption></figure></li>
             </ul>
           </div>
         </div>
@@ -555,9 +587,9 @@
       location.hash = current.dataset.parent ? current.dataset.parent : "home";
     });
 
-    /* ----- photography: a cover that opens into a sideways-scrolling roll ----- */
-    {
-      const cover = $(".roll-cover"), gallery = $(".roll-gallery"), track = $(".roll-track"), count = $(".roll-count");
+    /* ----- photography + art: a cover that opens into a sideways-scrolling roll ----- */
+    $$(".roll").forEach((roll) => {
+      const cover = $(".roll-cover", roll), gallery = $(".roll-gallery", roll), track = $(".roll-track", roll), count = $(".roll-count", roll);
       const shots = $$("li", track), pad = (n) => String(n).padStart(2, "0");
       const left = (li) => li.offsetLeft - track.offsetLeft;
       const at = () => shots.reduce((best, li, i) => Math.abs(left(li) - track.scrollLeft) < Math.abs(left(shots[best]) - track.scrollLeft) ? i : best, 0);
@@ -568,11 +600,11 @@
       };
       const go = (d) => { const i = Math.max(0, Math.min(shots.length - 1, at() + d)); track.scrollTo({ left: left(shots[i]), behavior: reduce ? "auto" : "smooth" }); };
       cover.addEventListener("click", () => toggle(true));
-      $(".roll-back").addEventListener("click", () => toggle(false));
-      $(".roll-prev").addEventListener("click", () => go(-1));
-      $(".roll-next").addEventListener("click", () => go(1));
+      $(".roll-back", roll).addEventListener("click", () => toggle(false));
+      $(".roll-prev", roll).addEventListener("click", () => go(-1));
+      $(".roll-next", roll).addEventListener("click", () => go(1));
       track.addEventListener("scroll", show, { passive: true });
-    }
+    });
 
     /* ----- snowfall: real Spotify player that starts over when the song ends ----- */
     window.onSpotifyIframeApiReady = (api) => {
