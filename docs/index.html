@@ -80,7 +80,11 @@
     .greeting h1 { margin: 0 0 1.1rem; font-size: clamp(2.8rem, 5.4vw, 4.7rem); line-height: 1; letter-spacing: -.025em; text-shadow: 0 2px 30px #05070b80; }
     .greeting h1 em { font-style: italic; }
     /* name + a little dictionary entry on hover */
-    .name { position: relative; color: var(--mist); pointer-events: auto; cursor: default; text-decoration: underline dotted rgba(182, 207, 208, .3); text-decoration-thickness: 1px; text-underline-offset: .18em; animation: name-glow 4.5s ease-in-out infinite; transition: color .4s, text-decoration-color .4s; }
+    .name { position: relative; color: var(--mist); pointer-events: auto; cursor: default; text-decoration: underline dotted rgba(182, 207, 208, .3); text-decoration-thickness: 1px; text-underline-offset: .18em; animation: name-intro 3.2s cubic-bezier(.3, 0, .3, 1) .5s backwards, name-glow 4.5s ease-in-out 3.7s infinite; transition: color .4s, text-decoration-color .4s; }
+    @keyframes name-intro {
+      0%, 100% { color: var(--mist); text-shadow: 0 2px 30px #05070b80; }
+      35% { color: #eef7f7; text-shadow: 0 0 10px rgba(228, 242, 242, .8), 0 0 26px rgba(182, 207, 208, .6), 0 0 58px rgba(182, 207, 208, .32); }
+    }
     @keyframes name-glow { 0%, 100% { text-shadow: 0 2px 30px #05070b80; } 50% { text-shadow: 0 0 14px rgba(182, 207, 208, .45), 0 0 34px rgba(182, 207, 208, .2); } }
     .name:hover, .name:focus-visible { color: #d3e4e4; text-decoration-color: rgba(182, 207, 208, .6); text-shadow: 0 0 16px rgba(182, 207, 208, .5), 0 0 36px rgba(182, 207, 208, .22); animation: none; outline: none; }
     .def { position: absolute; z-index: 10; left: var(--def-x, 0); top: calc(100% + .6rem); width: 100%; display: grid; gap: .1rem; padding: .6em .75em .65em; border: 1px solid rgba(225, 232, 248, .1); border-radius: .6rem; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); font: 300 clamp(.6rem, .2em, .9rem)/1.4 var(--sans); letter-spacing: 0; text-shadow: none; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .45s, transform .6s cubic-bezier(.2, .8, .2, 1); }
