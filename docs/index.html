@@ -80,10 +80,10 @@
     .greeting h1 { margin: 0 0 1.1rem; font-size: clamp(2.8rem, 5.4vw, 4.7rem); line-height: 1; letter-spacing: -.025em; text-shadow: 0 2px 30px #05070b80; }
     .greeting h1 em { font-style: italic; }
     /* name + a little dictionary entry on hover */
-    .name { position: relative; color: var(--mist); pointer-events: auto; cursor: default; text-decoration: underline dotted rgba(182, 207, 208, .3); text-decoration-thickness: 1px; text-underline-offset: .18em; animation: name-intro 3.2s cubic-bezier(.3, 0, .3, 1) .5s backwards, name-glow 4.5s ease-in-out 3.7s infinite; transition: color .4s, text-decoration-color .4s; }
+    .name { position: relative; color: var(--mist); pointer-events: auto; cursor: default; text-decoration: underline dotted rgba(182, 207, 208, .3); text-decoration-thickness: 1px; text-underline-offset: .18em; animation: name-intro 8s ease-in-out .5s backwards, name-glow 4.5s ease-in-out 8.5s infinite; transition: color .4s, text-decoration-color .4s; }
     @keyframes name-intro {
       0%, 100% { color: var(--mist); text-shadow: 0 2px 30px #05070b80; }
-      35% { color: #eef7f7; text-shadow: 0 0 10px rgba(228, 242, 242, .8), 0 0 26px rgba(182, 207, 208, .6), 0 0 58px rgba(182, 207, 208, .32); }
+      14%, 75% { color: #eef7f7; text-shadow: 0 0 10px rgba(228, 242, 242, .8), 0 0 26px rgba(182, 207, 208, .6), 0 0 58px rgba(182, 207, 208, .32); }
     }
     @keyframes name-glow { 0%, 100% { text-shadow: 0 2px 30px #05070b80; } 50% { text-shadow: 0 0 14px rgba(182, 207, 208, .45), 0 0 34px rgba(182, 207, 208, .2); } }
     .name:hover, .name:focus-visible { color: #d3e4e4; text-decoration-color: rgba(182, 207, 208, .6); text-shadow: 0 0 16px rgba(182, 207, 208, .5), 0 0 36px rgba(182, 207, 208, .22); animation: none; outline: none; }
@@ -203,7 +203,7 @@
     .roll-cover:focus-visible { outline: 1px solid var(--mist); outline-offset: 3px; }
     .roll-label { position: absolute; z-index: 1; left: 1.4rem; right: 1.4rem; bottom: 1.15rem; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
     .roll-label em { font: italic 300 clamp(1.5rem, 3vw, 2.1rem)/1 var(--serif); text-shadow: 0 2px 20px #05070b; }
-    .roll-label span { color: #d9dfea; font: 400 .66rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
+    .roll-label span { color: #d9dfea; font: 400 .78rem/1 var(--sans); letter-spacing: .16em; }
     .roll-gallery { animation: roll-in .7s cubic-bezier(.2, .8, .2, 1); }
     @keyframes roll-in { from { opacity: 0; transform: translateY(6px); } }
     .roll-bar { display: flex; align-items: center; gap: 1rem; margin-bottom: .9rem; color: var(--faint); font: 400 .66rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
@@ -211,7 +211,7 @@
     .roll-bar button:hover, .roll-bar button:focus-visible { color: #fff; }
     .roll-count { margin-left: auto; font-variant-numeric: tabular-nums; }
     .roll-nav { display: flex; gap: 1rem; }
-    .roll-nav button { font-size: .9rem; letter-spacing: 0; }
+    .roll-bar .roll-back, .roll-bar .roll-nav button { font-size: .9rem; letter-spacing: 0; }
     .roll-track { display: flex; gap: 1rem; margin: 0; padding: 0 0 .9rem; overflow-x: auto; list-style: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #2e3442 transparent; }
     .roll-track:focus-visible { outline: 1px solid var(--line); outline-offset: 4px; }
     .roll-track li { flex: none; scroll-snap-align: start; }
@@ -427,11 +427,11 @@
         <div class="roll">
           <button class="roll-cover" type="button" aria-expanded="false" aria-controls="roll-gallery">
             <img src="photos/cover.jpg" alt="" onerror="this.onerror=null; this.src='sky.webp'">
-            <span class="roll-label"><em>Photographs</em><span>open the roll &rarr;</span></span>
+            <span class="roll-label"><em>photography</em><span>open &rarr;</span></span>
           </button>
           <div class="roll-gallery" id="roll-gallery" hidden>
             <div class="roll-bar">
-              <button class="roll-back" type="button">&larr; cover</button>
+              <button class="roll-back" type="button" aria-label="Back to cover">&larr;</button>
               <span class="roll-count" aria-live="polite"></span>
               <span class="roll-nav"><button class="roll-prev" type="button" aria-label="Previous photo">&larr;</button><button class="roll-next" type="button" aria-label="Next photo">&rarr;</button></span>
             </div>
