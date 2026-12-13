@@ -83,11 +83,10 @@
     .name { position: relative; color: var(--mist); pointer-events: auto; cursor: default; text-decoration: underline dotted rgba(182, 207, 208, .3); text-decoration-thickness: 1px; text-underline-offset: .18em; animation: name-glow 4.5s ease-in-out infinite; transition: color .4s, text-decoration-color .4s; }
     @keyframes name-glow { 0%, 100% { text-shadow: 0 2px 30px #05070b80; } 50% { text-shadow: 0 0 14px rgba(182, 207, 208, .45), 0 0 34px rgba(182, 207, 208, .2); } }
     .name:hover, .name:focus-visible { color: #d3e4e4; text-decoration-color: rgba(182, 207, 208, .6); text-shadow: 0 0 16px rgba(182, 207, 208, .5), 0 0 36px rgba(182, 207, 208, .22); animation: none; outline: none; }
-    .def { position: absolute; z-index: 10; left: 0; bottom: calc(100% + .35rem); width: 100%; display: grid; gap: .1rem; padding: .6em .75em .65em; border: 1px solid rgba(225, 232, 248, .1); border-radius: .6rem; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); font: 300 clamp(.6rem, .2em, .9rem)/1.4 var(--sans); letter-spacing: 0; text-shadow: none; opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .45s, transform .6s cubic-bezier(.2, .8, .2, 1); }
+    .def { position: absolute; z-index: 10; left: var(--def-x, 0); top: calc(100% + .6rem); width: 100%; display: grid; gap: .1rem; padding: .6em .75em .65em; border: 1px solid rgba(225, 232, 248, .1); border-radius: .6rem; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); font: 300 clamp(.6rem, .2em, .9rem)/1.4 var(--sans); letter-spacing: 0; text-shadow: none; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .45s, transform .6s cubic-bezier(.2, .8, .2, 1); }
     .name:hover .def, .name:focus .def { opacity: 1; transform: none; }
     .def-word { color: var(--mist); font: 400 1.6em/1.2 "Tiro Devanagari Marathi", var(--serif); }
     .def-pron { color: var(--muted); font: 400 .95em/1.3 var(--sans); letter-spacing: .04em; }
-    .def-pron b { color: var(--ink); font-weight: 500; }
     .def-mean { margin-top: .2rem; padding-top: .35rem; border-top: 1px solid var(--line); color: #dde3ee; font: italic 300 1.12em/1.3 var(--serif); text-wrap: balance; }
     .def-origin { color: var(--faint); font-size: .75em; letter-spacing: .14em; text-transform: uppercase; }
     .greeting .tag { max-width: 34ch; text-wrap: balance; color: #d9dfea; font-size: 1rem; line-height: 1.65; text-shadow: 0 1px 14px #05070b; }
@@ -137,8 +136,9 @@
     .profile-links a { color: var(--ink); text-decoration: none; } .profile-links a:hover { color: var(--accent); }
     .icon { flex: none; width: .95rem; height: .95rem; color: var(--faint); }
     .bio > p { max-width: 62ch; color: #d3d9e5; font-size: 1rem; line-height: 1.8; }
-    .about-row { display: grid; grid-template-columns: auto 1fr; gap: 1.4rem 3rem; margin-top: 1.8rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+    .about-row { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 1.4rem 3rem; margin-top: 1.8rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
     .about-row h3, .int-block h3 { margin-bottom: .7rem; color: var(--faint); font: 400 .66rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
+    .about-row #education { grid-column: 1 / -1; }
     .about-row p { color: var(--muted); font-size: .88rem; line-height: 1.55; } .about-row strong { color: var(--ink); }
 
     /* projects */
@@ -199,7 +199,7 @@
       .top { flex-direction: column; align-items: flex-start; gap: .6rem; padding-top: 1.1rem; }
       .nav { gap: 1.05rem; } .nav a { font-size: .7rem; letter-spacing: .12em; }
       .greeting { top: 7rem; right: 1.3rem; }
-      .greeting h1 { position: relative; } .name { position: static; } .def { top: calc(100% + .45rem); bottom: auto; width: min(13rem, 100%); font-size: .75rem; transform: translateY(-4px); }
+      .greeting h1 { position: relative; } .name { position: static; } .def { left: 0; width: min(13rem, 100%); font-size: .75rem; transform: translateY(-4px); }
       .greeting .tag, .actions { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
       .greeting:has(.name:is(:hover, :focus)) :is(.tag, .actions) { transform: translateY(6.5rem); }
       .greeting h1 { font-size: clamp(2.3rem, 10.5vw, 3.2rem); margin: .4rem 0 .6rem; }
@@ -241,7 +241,7 @@
     </header>
 
     <div class="greeting">
-        <h1><em>Hi, I’m</em> <span class="name" tabindex="0" aria-describedby="name-def">Bhavika<span class="def" id="name-def" aria-hidden="true"><span class="def-word" lang="mr">भाविका</span><span class="def-pron"><b>BHA</b>-vee-kah</span><span class="def-mean">full of emotion and expression</span><span class="def-origin">Marathi · Hindi</span></span></span>.</h1>
+        <h1><em>Hi, I’m</em> <span class="name" tabindex="0" aria-describedby="name-def">Bhavika<span class="def" id="name-def" aria-hidden="true"><span class="def-word" lang="mr">भाविका</span><span class="def-pron">BHA-vee-kah</span><span class="def-mean">full of emotion and expression</span><span class="def-origin">Marathi · Hindi</span></span></span>.</h1>
       <p class="tag">I love building thoughtful digital tools, and I’m exploring where software, data, and medicine meet.</p>
       <div class="actions"><a class="link" href="#projects">See my projects<span class="arr" aria-hidden="true">→</span></a><span class="sep" aria-hidden="true">✦</span><a class="link" href="mailto:bhavika.bsuryawanshi@gmail.com">Say hello</a></div>
     </div>
@@ -280,6 +280,7 @@
           <div class="about-row">
             <div id="education"><h3>Education</h3><p><strong>B.S. in Computer Science</strong> · University of Virginia</p><p><time datetime="2026-08">August 2026</time> – <time datetime="2030-05">May 2030</time> (expected)</p></div>
             <div><h3>Technical interests</h3><ul class="soft"><li>Software Engineering</li><li>Applied Machine Learning</li><li>Mobile App Development</li></ul></div>
+            <div><h3>Curious about</h3><ul class="soft"><li>Data Analytics</li><li>Medical Technology</li><li>Thoughtful Digital Tools</li></ul></div>
           </div>
         </div>
       </div>
@@ -391,10 +392,6 @@
           <li><span class="disc" aria-hidden="true"></span>Beabadoobee</li>
         </ol>
       </section>
-      <section class="int-block" aria-labelledby="curious-title">
-        <h3 id="curious-title">Curious about</h3>
-        <ul class="soft"><li>Software Engineering</li><li>Data Analytics</li><li>Medical Technology</li><li>Thoughtful Digital Tools</li></ul>
-      </section>
     </div>
   </section>
 
@@ -413,7 +410,16 @@
       const pts = order.map((e) => `${e.offsetLeft},${e.offsetTop}`).concat(`${last.offsetLeft + dx * k},${last.offsetTop + dy * k}`).join(" ");
       $("polyline", svg).setAttribute("points", pts);
     }
-    addEventListener("resize", () => { layout(); sizeStars(); });
+    addEventListener("resize", () => { layout(); sizeStars(); placeDef(); });
+
+    /* ----- the name card opens under the name, just past the end of the tagline ----- */
+    function placeDef() {
+      const name = $(".name"), def = $(".def", name), range = document.createRange();
+      range.selectNodeContents($(".greeting .tag"));
+      const nx = name.getBoundingClientRect().left, x = range.getBoundingClientRect().right + 18 - nx;
+      name.style.setProperty("--def-x", Math.max(0, Math.min(x, innerWidth - 16 - nx - def.offsetWidth)) + "px");
+    }
+    document.fonts.ready.then(placeDef);
 
     /* ----- gentle parallax ----- */
     let tx = 0, ty = 0, cx = 0, cy = 0;
