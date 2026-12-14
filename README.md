@@ -1,3 +1,5 @@
+<img src="./docs/banner.jpg" width="100%" alt="Hi, I'm Bhavika. A moonlit sky over snowy mountains." />
+
 <hr>
 
 <p align="center">
