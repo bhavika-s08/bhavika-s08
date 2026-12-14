@@ -6,7 +6,7 @@
 
 <hr>
 
-**about** : first-year computer science student interested in software engineering, data analytics, medical technologies, and building thoughtful digital tools.
+**about** : first-year computer science student interested in software engineering, data analytics, medical tech, and thoughtful digital tools.
 
 **featured work** :
 
