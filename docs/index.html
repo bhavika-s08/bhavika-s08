@@ -87,12 +87,13 @@
     }
     @keyframes name-glow { 0%, 100% { text-shadow: 0 2px 30px #05070b80; } 50% { text-shadow: 0 0 14px rgba(182, 207, 208, .45), 0 0 34px rgba(182, 207, 208, .2); } }
     .name:hover, .name:focus-visible { color: #d3e4e4; text-decoration-color: rgba(182, 207, 208, .6); text-shadow: 0 0 16px rgba(182, 207, 208, .5), 0 0 36px rgba(182, 207, 208, .22); animation: none; outline: none; }
-    .def { position: absolute; z-index: 10; left: var(--def-x, 0); top: calc(100% + .6rem); width: 100%; display: grid; gap: .1rem; padding: .6em .75em .65em; border: 1px solid rgba(225, 232, 248, .1); border-radius: .6rem; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); font: 300 clamp(.6rem, .2em, .9rem)/1.4 var(--sans); letter-spacing: 0; text-shadow: none; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .45s, transform .6s cubic-bezier(.2, .8, .2, 1); }
+    .def { position: absolute; z-index: 10; left: var(--def-x, 0); top: calc(100% + .6rem); width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .1rem .6rem; padding: .6em .75em .65em; border: 1px solid rgba(225, 232, 248, .1); border-radius: .6rem; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); font: 300 clamp(.6rem, .2em, .9rem)/1.4 var(--sans); letter-spacing: 0; text-shadow: none; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .45s, transform .6s cubic-bezier(.2, .8, .2, 1); }
     .name:hover .def, .name:focus .def { opacity: 1; transform: none; }
     .def-word { color: var(--mist); font: 400 1.6em/1.2 "Tiro Devanagari Marathi", var(--serif); }
+    .def-pron, .def-mean { grid-column: 1 / -1; }
     .def-pron { color: var(--muted); font: 400 .95em/1.3 var(--sans); letter-spacing: .04em; }
     .def-mean { margin-top: .2rem; padding-top: .35rem; border-top: 1px solid var(--line); color: #dde3ee; font: italic 300 1.12em/1.3 var(--serif); text-wrap: balance; }
-    .def-origin { color: var(--faint); font-size: .75em; letter-spacing: .14em; text-transform: uppercase; }
+    .def-origin { justify-self: end; color: var(--faint); font-size: .75em; letter-spacing: .14em; text-transform: uppercase; }
     .greeting .tag { max-width: 34ch; text-wrap: balance; color: #d9dfea; font-size: 1rem; line-height: 1.65; text-shadow: 0 1px 14px #05070b; }
     .actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .9rem; margin-top: 1.9rem; }
     .actions .sep { color: var(--faint); font-size: .6rem; }
@@ -272,7 +273,7 @@
     </header>
 
     <div class="greeting">
-        <h1><em>Hi, I’m</em> <span class="name" tabindex="0" aria-describedby="name-def">Bhavika<span class="def" id="name-def" aria-hidden="true"><span class="def-word" lang="mr">भाविका</span><span class="def-pron">BHA-vee-kah</span><span class="def-mean">full of emotion and expression</span><span class="def-origin">Marathi · Hindi</span></span></span>.</h1>
+        <h1><em>Hi, I’m</em> <span class="name" tabindex="0" aria-describedby="name-def">Bhavika<span class="def" id="name-def" aria-hidden="true"><span class="def-word" lang="mr">भाविका</span><span class="def-origin">Marathi · Hindi</span><span class="def-pron">BHA-vee-kah</span><span class="def-mean">full of emotion and expression</span></span></span>.</h1>
       <p class="tag">I love building thoughtful digital tools, and I’m exploring where software, data, and medicine meet.</p>
       <div class="actions"><a class="link" href="#projects">See my projects<span class="arr" aria-hidden="true">→</span></a><span class="sep" aria-hidden="true">✦</span><a class="link" href="mailto:bhavika.bsuryawanshi@gmail.com">Say hello</a></div>
     </div>
