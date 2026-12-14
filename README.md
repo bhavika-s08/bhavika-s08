@@ -1,4 +1,4 @@
-<img src="./docs/banner.jpg" width="100%" alt="Hi, I'm Bhavika. A moonlit sky over snowy mountains." />
+<hr>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/bhavika-suryawanshi/">LinkedIn</a> · <a href="https://bhavika-s08.github.io/bhavika-s08/">Portfolio</a> · <a href="mailto:bhavika.bsuryawanshi@gmail.com">Email</a>
