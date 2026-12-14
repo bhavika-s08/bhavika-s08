@@ -3,21 +3,16 @@
 </a>
 
 <p align="center">
-  <a href="https://bhavika-s08.github.io/bhavika-s08/">portfolio</a> &nbsp;✦&nbsp;
-  <a href="https://www.linkedin.com/in/bhavika-suryawanshi/">linkedin</a> &nbsp;✦&nbsp;
+  <a href="https://bhavika-s08.github.io/bhavika-s08/">portfolio</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/bhavika-suryawanshi/">linkedin</a> &nbsp;·&nbsp;
   <a href="mailto:bhavika.bsuryawanshi@gmail.com">say hello</a>
 </p>
 
 <br>
 
-<p align="center">
-  <i>first-year student interested in software engineering,<br>
-  data analytics, medical technologies, and building thoughtful digital tools.</i>
-</p>
+**about** : first-year student interested in software engineering, data analytics, medical technologies, and building thoughtful digital tools.
 
-<br>
-
-<h3 align="center">✦ <i>projects & research</i> ✦</h3>
+**featured work** :
 
 **[NoComparison, UVA MAP Lab & PACT Lab](https://github.com/uvamaplab)**<br>
 full-stack mobile application designed to reduce negative social comparison among youth.
@@ -25,8 +20,5 @@ full-stack mobile application designed to reduce negative social comparison amon
 **[Gerling Touch Lab](https://github.com/GerlingTouchLab)**<br>
 analyzing 3D skin deformation and finger motion during touch using MATLAB and Multi-DIC.
 
-<br>
-
-<h3 align="center">✦ <i>skills</i> ✦</h3>
-
-<p align="center"><code>Java</code> · <code>Python</code> · <code>JavaScript</code> · <code>Git</code> · <code>MATLAB</code></p>
+**stack & tools** :<br>
+`Java` · `Python` · `JavaScript` · `Git` · `MATLAB`
