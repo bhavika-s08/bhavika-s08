@@ -1,7 +1,7 @@
 <hr>
 <div align="center">
 
-### 🦋 Bhavika Suryawanshi 🦋
+### <img src="./assets/sparkle.svg" width="16" height="16" align="absmiddle" /> Bhavika Suryawanshi <img src="./assets/sparkle.svg" width="16" height="16" align="absmiddle" />
 **Computer Science @ University of Virginia**
 
 [LinkedIn](https://www.linkedin.com/in/bhavika-suryawanshi/) · [Portfolio](https://bhavika-s08.github.io/bhavika-s08/) · [Email](mailto:bhavika.bsuryawanshi@gmail.com)
@@ -13,10 +13,10 @@
 
 **featured work** :
 
-🔹 **[NoComparison, UVA MAP Lab & PACT Lab](https://github.com/uvamaplab)**<br>
+✦ **[NoComparison, UVA MAP Lab & PACT Lab](https://github.com/uvamaplab)**<br>
 full-stack mobile application designed to reduce negative social comparison among youth.
 
-🔹 **[Gerling Touch Lab](https://github.com/GerlingTouchLab)**<br>
+✧ **[Gerling Touch Lab](https://github.com/GerlingTouchLab)**<br>
 analyzing 3D skin deformation and finger motion during touch using MATLAB and Multi-DIC.
 
 **stack & tools** :<br>
