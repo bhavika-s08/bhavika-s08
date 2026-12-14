@@ -64,9 +64,10 @@
     .star:hover svg, .star:focus-visible svg { transform: scale(1.35) rotate(45deg); filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px #c9d8f5); }
     .star:hover span, .star:focus-visible span, .moon-link:hover span, .moon-link:focus-visible span { color: #fff; }
     .moon-link { --x: 88%; --y: 32%; width: clamp(3.4rem, 5.6vw, 6rem); aspect-ratio: 1; border-radius: 50%; }
-    .moon-link img { width: 100%; height: 100%; border-radius: 50%; filter: brightness(1.32) contrast(1.06); box-shadow: 0 0 1.8rem rgba(235, 240, 252, .34), 0 0 5.5rem rgba(210, 222, 248, .18); transition: transform .7s cubic-bezier(.2, .8, .2, 1), box-shadow .7s; }
-    .moon-link:hover img, .moon-link:focus-visible img { transform: scale(1.05); box-shadow: 0 0 2.2rem rgba(240, 244, 253, .45), 0 0 6.5rem rgba(210, 222, 248, .26); }
+    .moon-link img { width: 100%; height: 100%; border-radius: 50%; filter: brightness(1.32) contrast(1.06); box-shadow: 0 0 .45rem rgba(246, 248, 255, .55), 0 0 1.4rem rgba(235, 240, 252, .3), 0 0 3.2rem rgba(210, 222, 248, .1); transition: transform .7s cubic-bezier(.2, .8, .2, 1), box-shadow .7s; }
+    .moon-link:hover img, .moon-link:focus-visible img { transform: scale(1.05); box-shadow: 0 0 .6rem rgba(248, 250, 255, .65), 0 0 1.8rem rgba(240, 244, 253, .38), 0 0 4rem rgba(210, 222, 248, .14); }
     .moon-link span { top: calc(100% + .6rem); }
+    .moon-link::before { content: ""; position: absolute; z-index: -1; inset: -160%; border-radius: 50%; background: radial-gradient(closest-side, rgba(6, 8, 14, .38), rgba(6, 8, 14, .2) 45%, transparent); pointer-events: none; }
 
     .top { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem clamp(1.3rem, 4vw, 3rem); }
     .wordmark { color: var(--ink); font: 300 1.2rem/1 var(--serif); letter-spacing: .01em; text-decoration: none; white-space: nowrap; }
