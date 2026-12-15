@@ -1,19 +1,38 @@
 <!doctype html>
 <html lang="en">
 <head>
+
+  <!-- ============== PAGE INFO =============== -->
+
+  <!-- basic page info for browsers, search, and link previews -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Bhavika Suryawanshi, a computer science student at the University of Virginia.">
   <meta name="theme-color" content="#0b0e14">
   <title>Bhavika Suryawanshi | Portfolio</title>
+
+  <!-- tab and home screen icons -->
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- start loading the sky photo right away so it shows up fast -->
   <link rel="preload" href="sky.webp" as="image">
+
+  <!-- fonts: newsreader and geist, plus only the devanagari letters needed for भाविका -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&amp;family=Geist:wght@300;400;500&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&amp;text=%E0%A4%AD%E0%A4%BE%E0%A4%B5%E0%A4%BF%E0%A4%95%E0%A4%BE&amp;display=swap">
+
   <style>
+
+    /* purpose: styles for the night sky portfolio. the home page is a mountain photo with stars
+       you can click, and each star opens a glass panel (about, projects, experience, skills, interests) */
+
+
+    /* ============== BASE STYLES =============== */
+
+    /* colors and fonts used everywhere */
     :root {
       color-scheme: dark;
       --bg: #0b0e14;
@@ -29,6 +48,8 @@
     }
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
+
+    /* the page itself never scrolls, only the panels do */
     html, body { height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--ink); font: 300 1rem/1.7 var(--sans); }
     h1, h2, h3, p { margin: 0; }
     h1, h2, h3 { font-family: var(--serif); font-weight: 300; line-height: 1.1; letter-spacing: -.015em; }
@@ -36,58 +57,100 @@
     a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .25em; text-decoration-color: rgba(205, 217, 242, .35); }
     a:hover { text-decoration-color: currentColor; }
     :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; border-radius: .3rem; }
+
+    /* panel headings get focus when a panel opens, but don't need a ring */
     h1[tabindex="-1"]:focus { outline: none; }
+
+    /* small all caps label above titles */
     .eyebrow { color: var(--faint); font-size: .68rem; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; }
+
+
+    /* ============== TEXT LINKS =============== */
 
     /* a thin underlined text link, used instead of buttons */
     .link { position: relative; display: inline-block; padding-bottom: .35rem; color: var(--ink); font-size: .8rem; font-weight: 400; letter-spacing: .16em; text-transform: lowercase; text-decoration: none; }
     .link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: .3; transform-origin: left; transition: opacity .35s, transform .5s cubic-bezier(.2, .8, .2, 1); }
     .link:hover::after, .link:focus-visible::after { opacity: .85; }
+
+    /* the little arrow nudges right on hover */
     .link .arr { display: inline-block; margin-left: .3rem; font-family: var(--serif); letter-spacing: 0; transition: transform .35s; }
     .link:hover .arr { transform: translateX(3px); }
 
-    /* ---------- the world ---------- */
+
+    /* ============== THE SCENE =============== */
+
+    /* .world fills the screen, .cam zooms toward whatever was clicked, .px moves with the mouse */
     .world { position: fixed; inset: 0; overflow: hidden; }
     .cam { position: absolute; inset: 0; transform-origin: var(--ox, 50%) var(--oy, 50%); transition: transform 1.2s cubic-bezier(.2, .7, .2, 1), filter 1.2s; }
     body.open .cam { transform: scale(1.08); filter: brightness(.55) blur(2px); }
     .px { position: absolute; inset: -2%; transform: translate3d(var(--tx, 0), var(--ty, 0), 0); will-change: transform; }
+
+    /* the mountain photo, darkened on the left and top so the text is easy to read */
     .scene-img { position: absolute; inset: 0; background: var(--bg) url("sky.webp") 50% 100% / cover no-repeat; }
     .scene-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 10, 15, .55), transparent 55%), linear-gradient(rgba(8, 10, 15, .35), transparent 30%); }
+
+    /* twinkling star canvas and the dotted constellation line */
     #stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .lines polyline { fill: none; stroke: #dfe7f7; stroke-opacity: .22; stroke-width: .75; stroke-dasharray: 1 5; stroke-linecap: round; }
 
+
+    /* ============== STARS AND MOON =============== */
+
+    /* each star and the moon sit at their --x / --y spot, centered on it */
     .star, .moon-link { position: absolute; z-index: 2; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: grid; place-items: center; color: #fff; text-decoration: none; }
+
+    /* invisible circle around the star so it's easier to click */
     .star::before { content: ""; position: absolute; width: 3rem; height: 3rem; border-radius: 50%; }
     .star svg { width: .85rem; height: .85rem; fill: currentColor; filter: drop-shadow(0 0 4px #e6eeff) drop-shadow(0 0 10px #b8c9ee80); transition: transform .5s cubic-bezier(.2, .8, .2, 1), filter .5s; }
+
+    /* the label under each star and the moon */
     .star span, .moon-link span { position: absolute; top: calc(100% + .35rem); left: 50%; transform: translateX(-50%); white-space: nowrap; color: #dbe2f0; font: italic 300 .98rem/1 var(--serif); letter-spacing: .02em; text-shadow: 0 1px 10px #05070b, 0 0 3px #05070b; transition: color .3s; }
+
+    /* on hover the star grows, turns a bit, and glows brighter */
     .star:hover svg, .star:focus-visible svg { transform: scale(1.35) rotate(45deg); filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px #c9d8f5); }
     .star:hover span, .star:focus-visible span, .moon-link:hover span, .moon-link:focus-visible span { color: #fff; }
+
+    /* the moon (opens about) */
     .moon-link { --x: 88%; --y: 32%; width: clamp(3.4rem, 5.6vw, 6rem); aspect-ratio: 1; border-radius: 50%; }
     .moon-link img { width: 100%; height: 100%; border-radius: 50%; filter: brightness(1.32) contrast(1.06); box-shadow: 0 0 .45rem rgba(246, 248, 255, .55), 0 0 1.4rem rgba(235, 240, 252, .3), 0 0 3.2rem rgba(210, 222, 248, .1); transition: transform .7s cubic-bezier(.2, .8, .2, 1), box-shadow .7s; }
     .moon-link:hover img, .moon-link:focus-visible img { transform: scale(1.05); box-shadow: 0 0 .6rem rgba(248, 250, 255, .65), 0 0 1.8rem rgba(240, 244, 253, .38), 0 0 4rem rgba(210, 222, 248, .14); }
     .moon-link span { top: calc(100% + .6rem); }
+
+    /* soft darker patch of sky behind the moon so its glow stands out */
     .moon-link::before { content: ""; position: absolute; z-index: -1; inset: -160%; border-radius: 50%; background: radial-gradient(closest-side, rgba(6, 8, 14, .38), rgba(6, 8, 14, .2) 45%, transparent); pointer-events: none; }
 
+
+    /* ============== TOP BAR =============== */
+
+    /* name on the left, nav links on the right */
     .top { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem clamp(1.3rem, 4vw, 3rem); }
     .wordmark { color: var(--ink); font: 300 1.2rem/1 var(--serif); letter-spacing: .01em; text-decoration: none; white-space: nowrap; }
     .nav { display: flex; gap: clamp(1rem, 2.2vw, 2rem); }
     .nav a { color: #c9d0dd; font-size: .74rem; letter-spacing: .16em; text-transform: lowercase; text-decoration: none; text-shadow: 0 1px 8px #05070b; transition: color .3s; }
     .nav a:hover { color: #fff; }
 
+
+    /* ============== GREETING =============== */
+
+    /* the "hi, i'm bhavika" block, which fades out when a panel opens */
     .greeting { position: absolute; z-index: 4; left: clamp(1.3rem, 7vw, 7rem); top: clamp(6rem, 23vh, 13rem); max-width: 30rem; pointer-events: none; transition: opacity .6s, transform .9s, visibility .6s; }
     body.open .greeting { opacity: 0; transform: translateY(8px); visibility: hidden; }
     .greeting a { pointer-events: auto; }
     .greeting h1 { margin: 0 0 1.1rem; font-size: clamp(2.8rem, 5.4vw, 4.7rem); line-height: 1; letter-spacing: -.025em; text-shadow: 0 2px 30px #05070b80; }
     .greeting h1 em { font-style: italic; }
-    /* name + a little dictionary entry on hover */
+
+    /* name + a little dictionary entry on hover. glows once when the page loads, then softly pulses */
     .name { position: relative; color: var(--mist); pointer-events: auto; cursor: default; text-decoration: underline dotted rgba(182, 207, 208, .3); text-decoration-thickness: 1px; text-underline-offset: .18em; animation: name-intro 8s ease-in-out .5s backwards, name-glow 4.5s ease-in-out 8.5s infinite; transition: color .4s, text-decoration-color .4s; }
-    @keyframes name-intro {
+    @keyframes name-intro
+    {
       0%, 100% { color: var(--mist); text-shadow: 0 2px 30px #05070b80; }
       14%, 75% { color: #eef7f7; text-shadow: 0 0 10px rgba(228, 242, 242, .8), 0 0 26px rgba(182, 207, 208, .6), 0 0 58px rgba(182, 207, 208, .32); }
     }
     @keyframes name-glow { 0%, 100% { text-shadow: 0 2px 30px #05070b80; } 50% { text-shadow: 0 0 14px rgba(182, 207, 208, .45), 0 0 34px rgba(182, 207, 208, .2); } }
     .name:hover, .name:focus-visible { color: #d3e4e4; text-decoration-color: rgba(182, 207, 208, .6); text-shadow: 0 0 16px rgba(182, 207, 208, .5), 0 0 36px rgba(182, 207, 208, .22); animation: none; outline: none; }
+
+    /* the dictionary card. --def-x is set in the script so it lines up past the end of the tagline */
     .def { position: absolute; z-index: 10; left: var(--def-x, 0); top: calc(100% + .6rem); width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .1rem .6rem; padding: .6em .75em .65em; border: 1px solid rgba(225, 232, 248, .1); border-radius: .6rem; background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); font: 300 clamp(.6rem, .2em, .9rem)/1.4 var(--sans); letter-spacing: 0; text-shadow: none; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .45s, transform .6s cubic-bezier(.2, .8, .2, 1); }
     .name:hover .def, .name:focus .def { opacity: 1; transform: none; }
     .def-word { color: var(--mist); font: 400 1.6em/1.2 "Tiro Devanagari Marathi", var(--serif); }
@@ -95,79 +158,139 @@
     .def-pron { color: var(--muted); font: 400 .95em/1.3 var(--sans); letter-spacing: .04em; }
     .def-mean { margin-top: .2rem; padding-top: .35rem; border-top: 1px solid var(--line); color: #dde3ee; font: italic 300 1.12em/1.3 var(--serif); text-wrap: balance; }
     .def-origin { justify-self: end; align-self: start; margin-top: .3em; color: var(--faint); font-size: .75em; letter-spacing: .14em; text-transform: uppercase; }
+
+    /* tagline and the two links under it */
     .greeting .tag { max-width: 34ch; text-wrap: balance; color: #d9dfea; font-size: 1rem; line-height: 1.65; text-shadow: 0 1px 14px #05070b; }
     .actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .9rem; margin-top: 1.9rem; }
     .actions .sep { color: var(--faint); font-size: .6rem; }
 
+
+    /* ============== CONTACT AND CREDITS =============== */
+
+    /* contact links and photo credits along the bottom edge */
     .corner { position: absolute; z-index: 4; left: clamp(1.3rem, 4vw, 3rem); right: clamp(1.3rem, 4vw, 3rem); bottom: 1.2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.2rem; font-size: .72rem; letter-spacing: .04em; transition: opacity .5s; }
     .corner nav { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
-    .corner a { color: #b6bfcf; text-decoration: none; } .corner a:hover { color: #fff; }
-    .credit { color: #4d5464; font-size: .6rem; transition: color .4s; } .credit:hover { color: #6f788b; } .credit a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: .2em; opacity: .9; } .credit a:hover { color: #8d96a8; }
+    .corner a { color: #b6bfcf; text-decoration: none; }
+    .corner a:hover { color: #fff; }
+
+    /* credits stay dim until hovered */
+    .credit { color: #4d5464; font-size: .6rem; transition: color .4s; }
+    .credit:hover { color: #6f788b; }
+    .credit a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: .2em; opacity: .9; }
+    .credit a:hover { color: #8d96a8; }
     body.open .corner { opacity: 0; }
 
-    /* ---------- panels (open over the scene) ---------- */
+
+    /* ============== PANELS =============== */
+
+    /* dark layer behind an open panel, click it to close */
     .veil { position: fixed; inset: 0; z-index: 6; background: radial-gradient(ellipse at center, rgba(5, 7, 11, .1), rgba(5, 7, 11, .55)); opacity: 0; pointer-events: none; transition: opacity .8s; }
     body.open .veil { opacity: 1; pointer-events: auto; }
+
+    /* a panel stays visible for .8s after closing so the fade out can finish */
     .panel { position: fixed; inset: 0; z-index: 7; display: grid; place-items: center; padding: 1rem; pointer-events: none; visibility: hidden; transition: visibility 0s .8s; }
     .panel.show { visibility: visible; transition-delay: 0s; }
+
+    /* the frosted glass card inside each panel, slides up a little when it opens */
     .sheet { position: relative; width: min(60rem, 100%); max-height: min(84svh, 50rem); overflow: auto; padding: clamp(1.6rem, 4.5vw, 3.4rem); border: 1px solid rgba(225, 232, 248, .1); border-radius: .9rem; background: var(--glass); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: 0 2rem 6rem #02030699; opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .7s cubic-bezier(.2, .8, .2, 1); scrollbar-width: thin; scrollbar-color: #2e3442 transparent; }
     .panel.show .sheet { opacity: 1; transform: none; pointer-events: auto; transition-delay: .3s; }
+
+    /* the x button, spins a quarter turn on hover */
     .close { position: absolute; top: 1.1rem; right: 1.1rem; z-index: 2; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; transition: color .3s, transform .4s; }
     .close:hover { color: #fff; transform: rotate(90deg); }
     .close svg { width: .95rem; height: .95rem; }
+
+    /* panel titles and intro text */
     .sheet h1 { margin: 0 0 1.6rem; padding-right: 2.6rem; font-size: clamp(2.1rem, 4.2vw, 3.1rem); }
     .sheet #about-title { font-size: clamp(1.9rem, 3.7vw, 2.7rem); }
     .lede { max-width: 56ch; margin: -.8rem 0 1.8rem; color: var(--muted); font-size: 1rem; }
+
+    /* image placeholder box */
     .ph { position: relative; display: grid; place-items: center; min-height: 11rem; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: .6rem; background: linear-gradient(160deg, #161b26, #0f131b); color: var(--faint); font-size: .66rem; letter-spacing: .2em; transition: border-color .4s; }
     .ph img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* soft lists (replace pills) */
+
+    /* ============== LISTS AND GLOWING LINKS =============== */
+
+    /* soft lists (replace pills), one item per line with a tiny star */
     .soft { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; color: #dde3ee; font: italic 300 1.05rem/1.5 var(--serif); }
     .soft li { display: flex; align-items: baseline; gap: .6rem; }
     .soft li::before { content: "✦"; flex: none; color: var(--accent); font: normal .5rem/1 var(--sans); opacity: .6; transform: translateY(-.2em); }
+
+    /* inline lists, items split by dots */
     .inline { display: flex; flex-wrap: wrap; gap: .2rem 0; margin: 0; padding: 0; list-style: none; color: #dde3ee; font: 300 .95rem/1.6 var(--sans); }
+
+    /* skills that link to a job, they slowly breathe */
     .glow { color: #f4f7fd; text-decoration: none; text-shadow: 0 0 8px rgba(205, 217, 242, .55), 0 0 18px rgba(170, 192, 240, .25); animation: breathe 4.5s ease-in-out infinite; transition: text-shadow .4s, color .4s; }
     .glow:hover, .glow:focus-visible { color: #fff; text-shadow: 0 0 6px #fff, 0 0 16px rgba(215, 226, 250, .85), 0 0 32px rgba(170, 192, 240, .5); animation: none; }
     @keyframes breathe { 50% { text-shadow: 0 0 12px rgba(215, 226, 250, .75), 0 0 26px rgba(170, 192, 240, .35); } }
     .hint { font: italic 300 1rem/1.5 var(--serif); color: var(--faint); }
     .inline li:not(:last-child)::after { content: "·"; margin: 0 .75rem; color: var(--faint); }
 
-    /* about */
+
+    /* ============== ABOUT PANEL =============== */
+
+    /* profile sidebar on the left, bio on the right */
     .about-grid { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 3.2rem); }
+
+    /* round portrait, shows "BS" if the photo is missing */
     .portrait { position: relative; display: grid; place-items: center; overflow: hidden; width: min(calc(100% - .75rem), 13rem); aspect-ratio: 1; margin: .4rem 0 1.1rem .375rem; border-radius: 50%; background: #161b26; color: var(--accent); font: 300 2.2rem/1 var(--serif); outline: 1px solid rgba(205, 217, 242, .3); outline-offset: 5px; }
     .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .profile-name { font: 300 1.3rem/1.2 var(--serif); }
     .profile-role { margin-top: .2rem; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+
+    /* location, email, linkedin, github with little icons */
     .profile-links { display: grid; gap: .35rem; margin: 1rem 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .85rem; }
     .profile-links li, .profile-links a { display: flex; align-items: center; gap: .6rem; }
-    .profile-links a { color: var(--ink); text-decoration: none; } .profile-links a:hover { color: var(--accent); }
+    .profile-links a { color: var(--ink); text-decoration: none; }
+    .profile-links a:hover { color: var(--accent); }
     .icon { flex: none; width: .95rem; height: .95rem; color: var(--faint); }
     .bio > p { max-width: 62ch; color: #d3d9e5; font-size: 1rem; line-height: 1.8; }
+
+    /* education + interests row under the bio, education takes the full width */
     .about-row { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 1.4rem 3rem; margin-top: 1.8rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
     .about-row h3, .int-block h3 { margin-bottom: .7rem; color: var(--faint); font: 400 .66rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
     .about-row #education { grid-column: 1 / -1; }
-    .about-row p { color: var(--muted); font-size: .88rem; line-height: 1.55; } .about-row strong { color: var(--ink); }
+    .about-row p { color: var(--muted); font-size: .88rem; line-height: 1.55; }
+    .about-row strong { color: var(--ink); }
 
-    /* projects */
+
+    /* ============== PROJECTS PANEL =============== */
+
+    /* each project row: picture on the left, text on the right */
     .proj { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.4rem); align-items: center; padding: 1.5rem 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
     .proj:last-child { border-bottom: 1px solid var(--line); }
     .proj h2 { margin: .4rem 0 .5rem; font-size: clamp(1.5rem, 2.8vw, 2rem); transition: color .3s; }
     .proj p:not(.eyebrow) { color: var(--muted); font-size: .92rem; line-height: 1.65; }
     .proj .link { margin-top: .9rem; font-size: .74rem; }
-    .proj:hover .ph, .proj:focus-visible .ph { border-color: rgba(205, 217, 242, .3); } .proj:hover h2 { color: var(--accent); }
+    .proj:hover .ph, .proj:focus-visible .ph { border-color: rgba(205, 217, 242, .3); }
+    .proj:hover h2 { color: var(--accent); }
     .proj:hover .link::after { opacity: .85; }
-    .back { display: inline-block; margin-bottom: 1rem; color: var(--muted); font-size: .74rem; letter-spacing: .14em; text-transform: lowercase; text-decoration: none; } .back:hover { color: var(--ink); }
+
+    /* "all projects" link at the top of a case study */
+    .back { display: inline-block; margin-bottom: 1rem; color: var(--muted); font-size: .74rem; letter-spacing: .14em; text-transform: lowercase; text-decoration: none; }
+    .back:hover { color: var(--ink); }
+
+    /* case study page: picture stays put while the story scrolls next to it */
     .case { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 3rem); align-items: start; counter-reset: s; }
     .case .ph { min-height: 16rem; position: sticky; top: 0; }
+
+    /* each story section gets numbered 01, 02, 03 automatically */
     .story { position: relative; padding: 0 0 1.4rem 2.4rem; counter-increment: s; }
     .story + .story { padding-top: 1.4rem; border-top: 1px solid var(--line); }
     .story::before { content: "0" counter(s); position: absolute; left: 0; top: .45rem; color: var(--faint); font: italic 300 .9rem/1 var(--serif); }
     .story + .story::before { top: 1.85rem; }
-    .story h2 { margin-bottom: .4rem; font-size: 1.4rem; } .story p { color: #c9d0dc; line-height: 1.75; }
+    .story h2 { margin-bottom: .4rem; font-size: 1.4rem; }
+    .story p { color: #c9d0dc; line-height: 1.75; }
 
-    /* experience */
+
+    /* ============== EXPERIENCE PANEL =============== */
+
+    /* each job: dates and place on the left, title and details on the right */
     .role { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .35rem 2rem; padding: 1.4rem 0; border-top: 1px solid var(--line); }
     .role:last-child { border-bottom: 1px solid var(--line); }
+
+    /* quick highlight when a skill link jumps to this job */
     .role.spot { animation: spot 2.6s ease-out; }
     @keyframes spot { 0%, 30% { background: linear-gradient(90deg, rgba(205, 217, 242, .09), transparent 80%); } 100% { background: linear-gradient(90deg, rgba(205, 217, 242, 0), transparent 80%); } }
     .meta { grid-row: 1 / 3; display: grid; align-content: start; gap: .25rem; }
@@ -177,37 +300,58 @@
     .role h2 { grid-column: 2; font-size: clamp(1.25rem, 2.3vw, 1.55rem); }
     .role p { grid-column: 2; color: #c9d0dc; line-height: 1.7; }
 
-    /* skills */
+
+    /* ============== SKILLS PANEL =============== */
+
+    /* category name on the left, list on the right */
     .skill { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .6rem 2rem; align-items: baseline; padding: 1.4rem 0; border-top: 1px solid var(--line); }
     .skill:last-child { border-bottom: 1px solid var(--line); }
     .skill h2 { font-size: 1.25rem; }
 
-    /* interests */
+
+    /* ============== INTERESTS PANEL =============== */
+
+    /* music, photography, and art blocks */
     .int-block { padding: 1.5rem 0; border-top: 1px solid var(--line); }
     .int-block:last-child { border-bottom: 1px solid var(--line); }
     .int-block h3 { margin-bottom: 1.2rem; }
+
+    /* music: spotify player and the artist list */
     .song-frame { margin: 0 0 1rem; padding: .5rem; border: 1px solid var(--line); border-radius: .9rem; background: rgba(4, 6, 10, .38); }
     .song-frame iframe { display: block; width: 100%; height: 80px; border: 0; border-radius: 12px; color-scheme: normal; }
     .tracks { --c: #9fb0c8; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; margin: 0; padding: 0; list-style: none; counter-reset: t; }
     .tracks li { counter-increment: t; display: flex; align-items: center; gap: .6rem; padding: .45rem 0; border-bottom: 1px solid var(--line); color: #dde3ee; font: italic 300 .98rem/1.2 var(--serif); transition: color .4s; }
     .tracks li::before { content: counter(t, decimal-leading-zero); width: 1.1rem; color: var(--faint); font: 300 .6rem/1 var(--sans); letter-spacing: .14em; }
-    .disc { position: relative; flex: none; width: 1.2rem; aspect-ratio: 1; border-radius: 50%;
+
+    /* tiny vinyl record next to each artist, it spins on hover */
+    .disc
+    {
+      position: relative; flex: none; width: 1.2rem; aspect-ratio: 1; border-radius: 50%;
       background: radial-gradient(circle, var(--c) 0 15%, #0b0e14 16% 19%, transparent 20%), repeating-radial-gradient(circle, rgba(255, 255, 255, .08) 0 .5px, transparent 1px 2px), #10141c;
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); transition: box-shadow .5s; }
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); transition: box-shadow .5s;
+    }
+
+    /* light shine across the record */
     .disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, transparent 0 10%, rgba(255, 255, 255, .16) 14%, transparent 20% 60%, rgba(255, 255, 255, .1) 64%, transparent 70%); }
     .tracks li:hover { color: #fff; }
     .tracks li:hover .disc { box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 0 14px color-mix(in srgb, var(--c) 45%, transparent); animation: spin 1.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* photo and art rolls: the cover button you click to open the gallery */
     .roll-cover { position: relative; display: block; width: 100%; aspect-ratio: 16 / 7; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: .7rem; background: #0f131b; color: var(--ink); cursor: pointer; text-align: left; }
     .roll-cover[hidden] { display: none; }
     .roll-cover img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) brightness(.85); transition: transform 1.4s cubic-bezier(.2, .8, .2, 1), filter .8s; }
     .roll-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(5, 7, 11, .75)); }
+
+    /* when the art cover falls back to the sky photo, show the sky part instead of the mountains */
     .roll-cover img.sky-top { object-position: center 15%; }
     .roll-cover:hover img, .roll-cover:focus-visible img { transform: scale(1.03); filter: saturate(1) brightness(.95); }
     .roll-cover:focus-visible { outline: 1px solid var(--mist); outline-offset: 3px; }
     .roll-label { position: absolute; z-index: 1; left: 1.4rem; right: 1.4rem; bottom: 1.15rem; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
     .roll-label em { font: italic 300 clamp(1.5rem, 3vw, 2.1rem)/1 var(--serif); text-shadow: 0 2px 20px #05070b; }
     .roll-label span { color: #d9dfea; font: 400 .78rem/1 var(--sans); letter-spacing: .16em; }
+
+    /* the opened gallery: back button, counter, and prev/next arrows */
     .roll-gallery { animation: roll-in .7s cubic-bezier(.2, .8, .2, 1); }
     @keyframes roll-in { from { opacity: 0; transform: translateY(6px); } }
     .roll-bar { display: flex; align-items: center; gap: 1rem; margin-bottom: .9rem; color: var(--faint); font: 400 .66rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
@@ -216,70 +360,118 @@
     .roll-count { margin-left: auto; font-variant-numeric: tabular-nums; }
     .roll-nav { display: flex; gap: 1rem; }
     .roll-bar .roll-back, .roll-bar .roll-nav button { font-size: .9rem; letter-spacing: 0; }
+
+    /* the sideways scrolling strip, snaps to each picture */
     .roll-track { display: flex; gap: 1rem; margin: 0; padding: 0 0 .9rem; overflow-x: auto; list-style: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #2e3442 transparent; }
     .roll-track:focus-visible { outline: 1px solid var(--line); outline-offset: 4px; }
     .roll-track li { flex: none; scroll-snap-align: start; }
     .roll-track figure { margin: 0; }
     .shot { position: relative; height: clamp(13rem, 36vh, 19rem); overflow: hidden; border: 1px solid var(--line); border-radius: .6rem; background: linear-gradient(160deg, #161b26, #0f131b); }
+
+    /* if a picture is missing, show an empty card with a small star instead */
     .shot:not(:has(img)) { aspect-ratio: 4 / 5; }
     .shot:not(:has(img))::before { content: "✦"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--faint); font-size: .6rem; opacity: .5; }
     .shot img { display: block; height: 100%; width: auto; max-width: 80vw; object-fit: cover; }
     .roll-track figcaption { margin-top: .55rem; color: var(--muted); font: italic 300 .92rem/1.3 var(--serif); }
 
-    @media (max-width: 760px), (max-aspect-ratio: 4 / 5) {
+
+    /* ============== PHONES AND TALL SCREENS =============== */
+
+    @media (max-width: 760px), (max-aspect-ratio: 4 / 5)
+    {
+      /* stars move to their --mx / --my spots so they fit under the text */
       .scene-img::after { background: linear-gradient(rgba(8, 10, 15, .55), transparent 45%); }
       .star { left: var(--mx, var(--x)); top: var(--my, var(--y)); }
       .moon-link { --x: 82%; --y: 50%; }
+
+      /* nav goes under the name */
       .top { flex-direction: column; align-items: flex-start; gap: .6rem; padding-top: 1.1rem; }
-      .nav { gap: 1.05rem; } .nav a { font-size: .7rem; letter-spacing: .12em; }
+      .nav { gap: 1.05rem; }
+      .nav a { font-size: .7rem; letter-spacing: .12em; }
+
+      /* greeting: the name card opens under the name and pushes the tagline down to make room */
       .greeting { top: 7rem; right: 1.3rem; }
-      .greeting h1 { position: relative; } .name { position: static; } .def { left: 0; width: min(13rem, 100%); font-size: .75rem; transform: translateY(-4px); }
+      .greeting h1 { position: relative; }
+      .name { position: static; }
+      .def { left: 0; width: min(13rem, 100%); font-size: .75rem; transform: translateY(-4px); }
       .greeting .tag, .actions { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
       .greeting:has(.name:is(:hover, :focus)) :is(.tag, .actions) { transform: translateY(6.5rem); }
       .greeting h1 { font-size: clamp(2.3rem, 10.5vw, 3.2rem); margin: .4rem 0 .6rem; }
-      .greeting .tag { font-size: .92rem; max-width: 30ch; } .actions { margin-top: 1.1rem; }
+      .greeting .tag { font-size: .92rem; max-width: 30ch; }
+      .actions { margin-top: 1.1rem; }
       .corner { bottom: .9rem; flex-direction: column; font-size: .7rem; }
+
+      /* panels slide up from the bottom like a sheet */
       .panel { padding: 0; align-items: end; }
       .sheet { width: 100%; max-height: 88svh; border-radius: .9rem .9rem 0 0; }
+
+      /* every two column layout becomes one column */
       .about-grid, .about-row, .proj, .case, .role, .skill { grid-template-columns: minmax(0, 1fr); }
-      .meta { grid-row: auto; } .role h2, .role p { grid-column: 1; }
+      .meta { grid-row: auto; }
+      .role h2, .role p { grid-column: 1; }
       .case .ph { position: static; min-height: 12rem; }
     }
-    @media (prefers-reduced-motion: reduce) {
+
+
+    /* ============== REDUCED MOTION =============== */
+
+    /* for visitors who turned on reduced motion: no glowing name, no zoom, near instant fades */
+    @media (prefers-reduced-motion: reduce)
+    {
       .name { animation: none; }
       .cam, .sheet, .veil, .greeting, .def { transition-duration: .01s !important; transition-delay: 0s !important; }
       body.open .cam { transform: none; }
     }
+
   </style>
 </head>
 <body>
+
+  <!-- ============== THE SCENE =============== -->
+
+  <!-- the sky: photo, twinkling stars, constellation line, the four stars, and the moon -->
   <div class="world" id="world">
     <div class="cam" id="cam">
       <div class="px" id="p1">
         <div class="scene-img" role="img" aria-label="Photograph of snowy mountain peaks under a starry night sky"></div>
         <canvas id="stars" aria-hidden="true"></canvas>
         <svg class="lines" id="lines" aria-hidden="true"><polyline points=""/></svg>
+
+        <!-- each star: --x/--y is its spot on big screens, --mx/--my on phones -->
         <a class="star" id="s-projects" href="#projects" style="--x:46%;--y:21%;--mx:16%;--my:56%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 13.6 10.4 24 12 13.6 13.6 12 24 10.4 13.6 0 12 10.4 10.4Z"/></svg><span>Projects</span></a>
         <a class="star" id="s-experience" href="#experience" style="--x:59%;--y:39%;--mx:36%;--my:66%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 13.6 10.4 24 12 13.6 13.6 12 24 10.4 13.6 0 12 10.4 10.4Z"/></svg><span>Experience</span></a>
         <a class="star" id="s-skills" href="#skills" style="--x:69%;--y:18%;--mx:50%;--my:54%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 13.6 10.4 24 12 13.6 13.6 12 24 10.4 13.6 0 12 10.4 10.4Z"/></svg><span>Skills</span></a>
         <a class="star" id="s-interests" href="#interests" style="--x:75%;--y:50%;--mx:62%;--my:68%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 13.6 10.4 24 12 13.6 13.6 12 24 10.4 13.6 0 12 10.4 10.4Z"/></svg><span>Interests</span></a>
+
+        <!-- the moon opens about -->
         <a class="moon-link" id="moon" href="#about"><img src="moon.webp" alt="" width="480" height="480"><span>About</span></a>
       </div>
     </div>
 
+    <!-- name and nav across the top -->
     <header class="top">
       <a class="wordmark" href="#home">Bhavika Suryawanshi</a>
       <nav class="nav" aria-label="Portfolio">
-        <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#interests">Interests</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#interests">Interests</a>
       </nav>
     </header>
 
+    <!-- hi, i'm bhavika + the dictionary card that shows on hover. keep the h1 on one line, spaces inside it would show up -->
     <div class="greeting">
-        <h1><em>Hi, I’m</em> <span class="name" tabindex="0" aria-describedby="name-def">Bhavika<span class="def" id="name-def" aria-hidden="true"><span class="def-word" lang="mr">भाविका</span><span class="def-origin">Marathi · Hindi</span><span class="def-pron">BHA-vee-kah</span><span class="def-mean">full of emotion and expression</span></span></span>.</h1>
+      <h1><em>Hi, I’m</em> <span class="name" tabindex="0" aria-describedby="name-def">Bhavika<span class="def" id="name-def" aria-hidden="true"><span class="def-word" lang="mr">भाविका</span><span class="def-origin">Marathi · Hindi</span><span class="def-pron">BHA-vee-kah</span><span class="def-mean">full of emotion and expression</span></span></span>.</h1>
       <p class="tag">I love building thoughtful digital tools, and I’m exploring where software, data, and medicine meet.</p>
-      <div class="actions"><a class="link" href="#projects">See my projects<span class="arr" aria-hidden="true">→</span></a><span class="sep" aria-hidden="true">✦</span><a class="link" href="mailto:bhavika.bsuryawanshi@gmail.com">Say hello</a></div>
+      <div class="actions">
+        <a class="link" href="#projects">See my projects<span class="arr" aria-hidden="true">→</span></a>
+        <span class="sep" aria-hidden="true">✦</span>
+        <a class="link" href="mailto:bhavika.bsuryawanshi@gmail.com">Say hello</a>
+      </div>
     </div>
 
+    <!-- contact links and photo credits along the bottom -->
     <div class="corner">
       <nav aria-label="Contact">
         <a href="mailto:bhavika.bsuryawanshi@gmail.com">bhavika.bsuryawanshi@gmail.com</a>
@@ -290,14 +482,19 @@
     </div>
   </div>
 
+  <!-- dark layer behind open panels, clicking it closes the panel -->
   <div class="veil" id="veil"></div>
 
-  <!-- ABOUT -->
+
+  <!-- ============== ABOUT PANEL =============== -->
+
   <section class="panel" id="about" role="dialog" aria-modal="true" aria-labelledby="about-title">
     <div class="sheet">
       <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       <h1 id="about-title" tabindex="-1">About Me</h1>
       <div class="about-grid">
+
+        <!-- left side: portrait, name, and links -->
         <aside aria-label="Profile">
           <div class="portrait"><span aria-hidden="true">BS</span><img src="image.jpg" alt="Portrait of Bhavika Suryawanshi" onerror="this.remove()"></div>
           <p class="profile-name">Bhavika Suryawanshi</p>
@@ -309,19 +506,42 @@
             <li><a href="https://github.com/bhavika-s08"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.61-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></li>
           </ul>
         </aside>
+
+        <!-- right side: bio, education, and interests -->
         <div class="bio">
           <p>I’m Bhavika, a first-year computer science student at the <a href="https://www.virginia.edu/">University of Virginia</a> interested in software engineering and applied machine learning. At UVA’s <a href="https://maplab.virginia.edu/">MAP Lab</a>, I build React Native features for NoComparison, a mental health app for adolescents, and work with researchers and engineers on the design of its activities. I also use MATLAB to analyze how skin and fingers move during touch at the <a href="https://www.gerlingtouchlab.com/">Gerling Touch Lab</a>. Outside the lab, I’m building DocuDreamer, a SwiftUI app that helps students find and organize academic and career opportunities.</p>
           <div class="about-row">
-            <div id="education"><h3>Education</h3><p><strong>B.S. in Computer Science</strong> · University of Virginia</p><p><time datetime="2026-08">August 2026</time> – <time datetime="2030-05">May 2030</time> (expected)</p></div>
-            <div><h3>Technical interests</h3><ul class="soft"><li>Software Engineering</li><li>Applied Machine Learning</li><li>Mobile App Development</li></ul></div>
-            <div><h3>Curious about</h3><ul class="soft"><li>Data Analytics</li><li>Medical Technology</li><li>Thoughtful Digital Tools</li></ul></div>
+            <div id="education">
+              <h3>Education</h3>
+              <p><strong>B.S. in Computer Science</strong> · University of Virginia</p>
+              <p><time datetime="2026-08">August 2026</time> – <time datetime="2030-05">May 2030</time> (expected)</p>
+            </div>
+            <div>
+              <h3>Technical interests</h3>
+              <ul class="soft">
+                <li>Software Engineering</li>
+                <li>Applied Machine Learning</li>
+                <li>Mobile App Development</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Curious about</h3>
+              <ul class="soft">
+                <li>Data Analytics</li>
+                <li>Medical Technology</li>
+                <li>Thoughtful Digital Tools</li>
+              </ul>
+            </div>
           </div>
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
+
+  <!-- ============== PROJECTS PANEL =============== -->
+
   <section class="panel" id="projects" role="dialog" aria-modal="true" aria-labelledby="projects-title">
     <div class="sheet">
       <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
@@ -330,13 +550,29 @@
         <!-- DocuDreamer: hidden for now
         <a class="proj" href="#docudreamer"><div class="ph">[PLACEHOLDER]</div><div><p class="eyebrow">iOS app · SwiftUI</p><h2>DocuDreamer</h2><p>An app I’m building to help students find academic and career opportunities and keep track of what they want to pursue.</p><span class="link">View project<span class="arr" aria-hidden="true">→</span></span></div></a>
         -->
-        <a class="proj" href="#phases"><div class="ph">[PLACEHOLDER]</div><div><p class="eyebrow"><time datetime="2025-08">August 2025</time> – <time datetime="2026-04">April 2026</time></p><h2>Phases</h2><p>A narrative RPG for students transitioning into high school, with journaling-based mechanics that support reflection and emotional skill-building.</p><span class="link">View project<span class="arr" aria-hidden="true">→</span></span></div></a>
+
+        <!-- phases: each project row links to its case study panel below -->
+        <a class="proj" href="#phases">
+          <div class="ph">[PLACEHOLDER]</div>
+          <div>
+            <p class="eyebrow"><time datetime="2025-08">August 2025</time> – <time datetime="2026-04">April 2026</time></p>
+            <h2>Phases</h2>
+            <p>A narrative RPG for students transitioning into high school, with journaling-based mechanics that support reflection and emotional skill-building.</p>
+            <span class="link">View project<span class="arr" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
         <!-- Pathwise: hidden for now
         <a class="proj" href="#pathwise"><div class="ph">[PLACEHOLDER]</div><div><p class="eyebrow">Product design · Web prototype</p><h2>Pathwise</h2><p>An interactive concept for first-year students exploring majors and finding introductory classes they might actually want to take.</p><span class="link">View project<span class="arr" aria-hidden="true">→</span></span></div></a>
         -->
       </div>
     </div>
   </section>
+
+
+  <!-- ============== CASE STUDIES =============== -->
+
+  <!-- case study panels set data-parent="projects" so escape and the back link go to the projects list -->
 
   <!-- DocuDreamer case study: hidden for now
   <section class="panel" id="docudreamer" data-parent="projects" role="dialog" aria-modal="true" aria-labelledby="docudreamer-title">
@@ -355,6 +591,7 @@
   </section>
   -->
 
+  <!-- phases case study -->
   <section class="panel" id="phases" data-parent="projects" role="dialog" aria-modal="true" aria-labelledby="phases-title">
     <div class="sheet">
       <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
@@ -362,10 +599,13 @@
       <p class="eyebrow"><time datetime="2025-08">August 2025</time> – <time datetime="2026-04">April 2026</time></p>
       <h1 id="phases-title" tabindex="-1">Phases</h1>
       <p class="lede">A narrative RPG for students transitioning into high school, with journaling-based mechanics that support reflection and emotional skill-building.</p>
-      <div class="case"><div class="ph">[PLACEHOLDER]</div><div>
-        <section class="story"><h2>The idea</h2><p>Phases is a story-driven game for students starting high school. Journaling is built into the gameplay, so reflection and emotional skill-building happen as part of playing.</p></section>
-        <section class="story"><h2>What I made</h2><p>I developed Phases in Unity with C#. I designed and implemented the game systems, visuals (in Aseprite), music, and narrative content to create a cohesive, immersive experience centered on personal growth.</p></section>
-      </div></div>
+      <div class="case">
+        <div class="ph">[PLACEHOLDER]</div>
+        <div>
+          <section class="story"><h2>The idea</h2><p>Phases is a story-driven game for students starting high school. Journaling is built into the gameplay, so reflection and emotional skill-building happen as part of playing.</p></section>
+          <section class="story"><h2>What I made</h2><p>I developed Phases in Unity with C#. I designed and implemented the game systems, visuals (in Aseprite), music, and narrative content to create a cohesive, immersive experience centered on personal growth.</p></section>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -386,39 +626,98 @@
   </section>
   -->
 
-  <!-- EXPERIENCE -->
+
+  <!-- ============== EXPERIENCE PANEL =============== -->
+
+  <!-- jobs with an id can be jumped to from the glowing links in skills -->
   <section class="panel" id="experience" role="dialog" aria-modal="true" aria-labelledby="experience-title">
     <div class="sheet">
       <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       <h1 id="experience-title" tabindex="-1">Experience</h1>
       <div>
-        <article class="role" id="exp-gwc"><h2>Co-Curriculum Director</h2><p class="meta"><span class="dates">Starting <time datetime="2027-01">January 2027</time></span><span class="org">Girls Who Code</span></p><p>Organize an annual career fair and professional development events in collaboration with the UVA Career Center.</p></article>
-        <article class="role" id="exp-gerling"><h2>Data Analysis Assistant</h2><p class="meta"><span class="dates"><time datetime="2026-10">October 2026</time> – Present</span><span class="org"><a href="https://www.gerlingtouchlab.com/">Gerling Touch Lab</a></span></p><p>Use MATLAB, stereo imaging, and Multi-DIC to analyze 3D skin deformation and finger motion during touch. Compare tactile performance across softened and stiffened skin conditions.</p></article>
-        <article class="role" id="exp-map"><h2>React Native App Developer Intern</h2><p class="meta"><span class="dates"><time datetime="2026-06">June 2026</time> – Present</span><span class="org"><a href="https://maplab.virginia.edu/">UVA MAP Lab</a></span></p><p>Develop mood check-ins, emotion-regulation activities, and an analytics dashboard for NoComparison. Advise researchers and engineers on intervention design as a member of the app’s advisory board.</p></article>
-        <article class="role"><h2>Qualitative Research Assistant</h2><p class="meta"><span class="dates"><time datetime="2025-06">June</time> – <time datetime="2025-08">August 2025</time></span><span class="org">UVA PACT Lab</span></p><p>Used thematic analysis and Delve to study hackathon presentations. Helped develop interview guides and supported participant recruitment and study coordination.</p></article>
-        <article class="role" id="exp-soter"><h2>Website Developer</h2><p class="meta"><span class="dates"><time datetime="2025-06">June</time> – <time datetime="2025-08">August 2025</time></span><span class="org">Soter-Martin Marketing Agency</span></p><p>Built a full-stack website with Flask, Python, HTML, and CSS and designed graphics and interface elements to fit the agency’s branding.</p></article>
+        <article class="role" id="exp-gwc">
+          <h2>Co-Curriculum Director</h2>
+          <p class="meta"><span class="dates">Starting <time datetime="2027-01">January 2027</time></span><span class="org">Girls Who Code</span></p>
+          <p>Organize an annual career fair and professional development events in collaboration with the UVA Career Center.</p>
+        </article>
+        <article class="role" id="exp-gerling">
+          <h2>Data Analysis Assistant</h2>
+          <p class="meta"><span class="dates"><time datetime="2026-10">October 2026</time> – Present</span><span class="org"><a href="https://www.gerlingtouchlab.com/">Gerling Touch Lab</a></span></p>
+          <p>Use MATLAB, stereo imaging, and Multi-DIC to analyze 3D skin deformation and finger motion during touch. Compare tactile performance across softened and stiffened skin conditions.</p>
+        </article>
+        <article class="role" id="exp-map">
+          <h2>React Native App Developer Intern</h2>
+          <p class="meta"><span class="dates"><time datetime="2026-06">June 2026</time> – Present</span><span class="org"><a href="https://maplab.virginia.edu/">UVA MAP Lab</a></span></p>
+          <p>Develop mood check-ins, emotion-regulation activities, and an analytics dashboard for NoComparison. Advise researchers and engineers on intervention design as a member of the app’s advisory board.</p>
+        </article>
+        <article class="role">
+          <h2>Qualitative Research Assistant</h2>
+          <p class="meta"><span class="dates"><time datetime="2025-06">June</time> – <time datetime="2025-08">August 2025</time></span><span class="org">UVA PACT Lab</span></p>
+          <p>Used thematic analysis and Delve to study hackathon presentations. Helped develop interview guides and supported participant recruitment and study coordination.</p>
+        </article>
+        <article class="role" id="exp-soter">
+          <h2>Website Developer</h2>
+          <p class="meta"><span class="dates"><time datetime="2025-06">June</time> – <time datetime="2025-08">August 2025</time></span><span class="org">Soter-Martin Marketing Agency</span></p>
+          <p>Built a full-stack website with Flask, Python, HTML, and CSS and designed graphics and interface elements to fit the agency’s branding.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- SKILLS -->
+
+  <!-- ============== SKILLS PANEL =============== -->
+
+  <!-- glowing skills open experience and highlight the job in data-spot -->
   <section class="panel" id="skills" role="dialog" aria-modal="true" aria-labelledby="skills-title">
     <div class="sheet">
       <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       <h1 id="skills-title" tabindex="-1">Skills</h1>
       <div>
-        <article class="skill"><h2>Languages</h2><ul class="inline"><li>Java</li><li>SQL</li><li>JavaScript</li><li><a class="glow" href="#experience" data-spot="exp-soter" title="Website Developer at Soter-Martin">HTML/CSS</a></li><li><a class="glow" href="#experience" data-spot="exp-soter" title="Website Developer at Soter-Martin">Python</a></li><li>C#</li><li><a class="glow" href="#experience" data-spot="exp-gerling" title="Gerling Touch Lab">MATLAB</a></li></ul></article>
-        <article class="skill"><h2>Frameworks</h2><ul class="inline"><li><a class="glow" href="#experience" data-spot="exp-map" title="NoComparison at the MAP Lab">React Native</a></li><li>React</li><li><a class="glow" href="#experience" data-spot="exp-soter" title="Website Developer at Soter-Martin">Flask</a></li><li>SwiftUI</li><!-- link back to #docudreamer when it returns --></ul></article>
-        <article class="skill"><h2>Developer Tools</h2><ul class="inline"><li>Git</li><li>IntelliJ IDEA</li><li>VS Code</li><li>Docker</li><li>Figma</li><li>SolidWorks</li></ul></article>
+        <article class="skill">
+          <h2>Languages</h2>
+          <ul class="inline">
+            <li>Java</li>
+            <li>SQL</li>
+            <li>JavaScript</li>
+            <li><a class="glow" href="#experience" data-spot="exp-soter" title="Website Developer at Soter-Martin">HTML/CSS</a></li>
+            <li><a class="glow" href="#experience" data-spot="exp-soter" title="Website Developer at Soter-Martin">Python</a></li>
+            <li>C#</li>
+            <li><a class="glow" href="#experience" data-spot="exp-gerling" title="Gerling Touch Lab">MATLAB</a></li>
+          </ul>
+        </article>
+        <article class="skill">
+          <h2>Frameworks</h2>
+          <ul class="inline">
+            <li><a class="glow" href="#experience" data-spot="exp-map" title="NoComparison at the MAP Lab">React Native</a></li>
+            <li>React</li>
+            <li><a class="glow" href="#experience" data-spot="exp-soter" title="Website Developer at Soter-Martin">Flask</a></li>
+            <li>SwiftUI</li><!-- link back to #docudreamer when it returns -->
+          </ul>
+        </article>
+        <article class="skill">
+          <h2>Developer Tools</h2>
+          <ul class="inline">
+            <li>Git</li>
+            <li>IntelliJ IDEA</li>
+            <li>VS Code</li>
+            <li>Docker</li>
+            <li>Figma</li>
+            <li>SolidWorks</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- INTERESTS -->
+
+  <!-- ============== INTERESTS PANEL =============== -->
+
   <section class="panel" id="interests" role="dialog" aria-modal="true" aria-labelledby="interests-title">
     <div class="sheet">
       <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       <h1 id="interests-title" tabindex="-1">Interests</h1>
+
+      <!-- music: spotify player (the script swaps in a looping one) and favorite artists -->
       <section class="int-block" aria-labelledby="music-title">
         <h3 id="music-title">Music</h3>
         <div class="song-frame"><div id="spotify-player"><iframe title="snowfall (Slowed + Reverb) by Øneheart and reidenshi on Spotify" src="https://open.spotify.com/embed/track/4VkEkljlOC5cMbRMhREO5E?utm_source=generator&amp;theme=0" height="80" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div></div>
@@ -433,6 +732,8 @@
           <li><span class="disc" aria-hidden="true"></span>Beabadoobee</li>
         </ol>
       </section>
+
+      <!-- photography: cover opens a sideways gallery. pictures go in docs/photos (cover.jpg, 01.jpg, 02.jpg, ...) -->
       <section class="int-block" aria-labelledby="photo-title">
         <h3 id="photo-title">Photography</h3>
         <div class="roll">
@@ -457,6 +758,8 @@
           </div>
         </div>
       </section>
+
+      <!-- art: same setup as photography, pictures go in docs/art -->
       <section class="int-block" aria-labelledby="art-title">
         <h3 id="art-title">Art</h3>
         <div class="roll">
@@ -484,124 +787,354 @@
     </div>
   </section>
 
+
+  <!-- ============== SCRIPT =============== -->
+
   <script>
+
+    // purpose: runs the night sky. draws the twinkling stars and the constellation line, moves the
+    // scene with the mouse, opens and closes panels from the url hash, and drives the photo rolls and spotify loop
+
+
+    // ============== SETUP AND HELPERS =============== //
+
+    // helper: grabs the first element that matches the selector
     const $ = (s, r = document) => r.querySelector(s);
+
+    // helper: grabs every element that matches the selector, as a real array
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+    // true if the visitor asked for less motion, so the animations get skipped
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // the main pieces of the scene
     const world = $("#world"), cam = $("#cam"), p1 = $("#p1"), moon = $("#moon");
+
+    // the stars in the order the dotted line connects them
     const order = ["s-projects", "s-experience", "s-skills", "s-interests"].map((id) => document.getElementById(id));
 
-    /* ----- a faint dotted line joins the stars to the moon ----- */
-    function layout() {
-      const svg = $("#lines"); svg.setAttribute("viewBox", `0 0 ${p1.offsetWidth} ${p1.offsetHeight}`);
+
+    // ============== CONSTELLATION LINE =============== //
+
+    // draws the faint dotted line through each star, stopping just before the edge of the moon, O(n)
+    function layout()
+    {
+      const svg = $("#lines");
+      svg.setAttribute("viewBox", `0 0 ${p1.offsetWidth} ${p1.offsetHeight}`);
+
+      // center and radius of the moon
       const mx = moon.offsetLeft, my = moon.offsetTop, r = moon.offsetWidth / 2;
+
+      // k shortens the last stretch so the line ends 8px outside the moon instead of crossing it
       const last = order[order.length - 1], dx = mx - last.offsetLeft, dy = my - last.offsetTop, k = 1 - (r + 8) / Math.hypot(dx, dy);
+
+      // every star's point, then the stopping point by the moon
       const pts = order.map((e) => `${e.offsetLeft},${e.offsetTop}`).concat(`${last.offsetLeft + dx * k},${last.offsetTop + dy * k}`).join(" ");
       $("polyline", svg).setAttribute("points", pts);
     }
-    addEventListener("resize", () => { layout(); sizeStars(); placeDef(); });
 
-    /* ----- the name card opens under the name, just past the end of the tagline ----- */
-    function placeDef() {
+    // redo everything that depends on the screen size when the window changes
+    addEventListener("resize", () =>
+    {
+      layout();
+      sizeStars();
+      placeDef();
+    });
+
+
+    // ============== NAME CARD =============== //
+
+    // places the dictionary card under the name, lined up just past the end of the tagline
+    function placeDef()
+    {
       const name = $(".name"), def = $(".def", name), range = document.createRange();
+
+      // measure where the tagline text actually ends
       range.selectNodeContents($(".greeting .tag"));
       const nx = name.getBoundingClientRect().left, x = range.getBoundingClientRect().right + 18 - nx;
+
+      // keep the card from going off the left side, or closer than 16px to the right side
       name.style.setProperty("--def-x", Math.max(0, Math.min(x, innerWidth - 16 - nx - def.offsetWidth)) + "px");
     }
+
+    // wait for the fonts first, otherwise the measurements are off
     document.fonts.ready.then(placeDef);
 
-    /* ----- gentle parallax ----- */
+
+    // ============== PARALLAX =============== //
+
+    // tx, ty is where the mouse wants the scene to be, cx, cy is where it is right now
     let tx = 0, ty = 0, cx = 0, cy = 0;
-    if (!reduce) {
-      addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2; });
-      (function tick() {
-        cx += (tx - cx) * .04; cy += (ty - cy) * .04;
-        p1.style.setProperty("--tx", (-cx * 4).toFixed(2) + "px"); p1.style.setProperty("--ty", (-cy * 2.5).toFixed(2) + "px");
+
+    if (!reduce)
+    {
+      // turns the mouse position into a number from -1 to 1 on each side, touch is ignored
+      addEventListener("pointermove", (e) =>
+      {
+        if (e.pointerType === "touch") { return; }
+        tx = (e.clientX / innerWidth - .5) * 2;
+        ty = (e.clientY / innerHeight - .5) * 2;
+      });
+
+      // every frame, moves the scene 4% of the way toward the mouse so it eases instead of jumping
+      (function tick()
+      {
+        cx += (tx - cx) * .04;
+        cy += (ty - cy) * .04;
+
+        // shift the opposite way of the mouse, a few pixels at most
+        p1.style.setProperty("--tx", (-cx * 4).toFixed(2) + "px");
+        p1.style.setProperty("--ty", (-cy * 2.5).toFixed(2) + "px");
         requestAnimationFrame(tick);
       })();
     }
 
-    /* ----- a few twinkling stars + the odd shooting star, on top of the photo ----- */
-    const cv = $("#stars"), ctx = cv.getContext("2d"); let stars = [], dpr = 1, shoot = null, nextShoot = performance.now() + 9000;
-    function sizeStars() {
+
+    // ============== TWINKLING STARS =============== //
+
+    // the canvas, the list of stars, the screen's pixel ratio, the current shooting star, and when the next one comes
+    const cv = $("#stars"), ctx = cv.getContext("2d");
+    let stars = [], dpr = 1, shoot = null, nextShoot = performance.now() + 9000;
+
+    // sizes the canvas to the scene and scatters a fresh set of stars across the top of the sky, O(n)
+    function sizeStars()
+    {
       const W = p1.offsetWidth, H = p1.offsetHeight;
-      dpr = Math.min(devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr;
+
+      // sharper on retina screens, but capped at 2x so it stays fast
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = W * dpr;
+      cv.height = H * dpr;
+
+      // bigger screens get more stars, each one with its own spot, size, and twinkle
       stars = Array.from({ length: Math.round(W * H * .45 / 14000) }, () => ({
-        x: Math.random() * W, y: Math.random() * H * .45, r: Math.random() * .7 + .25, p: Math.random() * 6.28, s: .3 + Math.random() * .9 }));
+        x: Math.random() * W,          // anywhere across
+        y: Math.random() * H * .45,    // only in the top 45% so none land on the mountains
+        r: Math.random() * .7 + .25,   // radius
+        p: Math.random() * 6.28,       // where in the twinkle it starts
+        s: .3 + Math.random() * .9     // how fast it twinkles
+      }));
       draw(performance.now());
     }
-    function draw(t) {
+
+    // draws one frame: every star at its current brightness, plus the shooting star if one is out, O(n)
+    function draw(t)
+    {
       const W = p1.offsetWidth, H = p1.offsetHeight;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      for (const s of stars) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      for (const s of stars)
+      {
+        // brightness rises and falls on a sine wave, or stays still with reduced motion
         ctx.globalAlpha = reduce ? .5 : .15 + .6 * (.5 + .5 * Math.sin(t / 1000 * s.s + s.p));
-        ctx.fillStyle = "#eef3ff"; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "#eef3ff";
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, 6.283);
+        ctx.fill();
       }
-      if (!reduce) {
-        if (!shoot && t > nextShoot) { shoot = { x: W * (.3 + Math.random() * .5), y: H * (.05 + Math.random() * .15), t0: t }; }
-        if (shoot) {
+
+      if (!reduce)
+      {
+        // time for a new shooting star, start it somewhere near the top middle
+        if (!shoot && t > nextShoot)
+        {
+          shoot = { x: W * (.3 + Math.random() * .5), y: H * (.05 + Math.random() * .15), t0: t };
+        }
+
+        if (shoot)
+        {
+          // k goes from 0 to 1 over 900ms
           const k = (t - shoot.t0) / 900;
-          if (k > 1) { shoot = null; nextShoot = t + 18000 + Math.random() * 18000; }
-          else {
+
+          if (k > 1)
+          {
+            // it's done, wait somewhere between 18 and 36 seconds for the next one
+            shoot = null;
+            nextShoot = t + 18000 + Math.random() * 18000;
+          }
+          else
+          {
+            // slide down and to the left, with a tail that fades out behind it
             const x = shoot.x - k * 240, y = shoot.y + k * 80, g = ctx.createLinearGradient(x, y, x + 80, y - 27);
-            g.addColorStop(0, "rgba(255,255,255,.85)"); g.addColorStop(1, "rgba(255,255,255,0)");
-            ctx.globalAlpha = 1 - k; ctx.strokeStyle = g; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 80, y - 27); ctx.stroke();
+            g.addColorStop(0, "rgba(255,255,255,.85)");
+            g.addColorStop(1, "rgba(255,255,255,0)");
+
+            // fade the whole thing out as it goes
+            ctx.globalAlpha = 1 - k;
+            ctx.strokeStyle = g;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + 80, y - 27);
+            ctx.stroke();
           }
         }
       }
+
+      // reset so nothing else gets drawn see-through
       ctx.globalAlpha = 1;
     }
-    if (!reduce) (function loop(t) { draw(t); requestAnimationFrame(loop); })(0);
 
-    /* ----- panels open over the scene; the camera drifts toward whatever you clicked ----- */
-    let current = null, opener = null, spot = "";
-    const heading = (p) => $("h1", p);
-    addEventListener("click", (e) => { const a = e.target.closest("#world a[href^='#']"); if (a) opener = a; const g = e.target.closest("a[data-spot]"); if (g) spot = g.dataset.spot; });
-
-    function setOrigin(from) {
-      const r = (from || opener || moon).getBoundingClientRect();
-      cam.style.setProperty("--ox", (r.left + r.width / 2) + "px"); cam.style.setProperty("--oy", (r.top + r.height / 2) + "px");
+    // redraws the stars every frame. with reduced motion they only get drawn once, in sizeStars
+    if (!reduce)
+    {
+      (function loop(t) { draw(t); requestAnimationFrame(loop); })(0);
     }
-    function route() {
+
+
+    // ============== PANELS AND ROUTING =============== //
+
+    // the panel that's open, the link that opened it, and the id of a job to highlight
+    let current = null, opener = null, spot = "";
+
+    // helper: finds the main heading of a panel
+    const heading = (p) => $("h1", p);
+
+    // remembers which star or link was clicked, so the camera knows where to zoom and focus can go back to it later
+    addEventListener("click", (e) =>
+    {
+      const a = e.target.closest("#world a[href^='#']");
+      if (a) { opener = a; }
+
+      // glowing skill links also say which job to highlight
+      const g = e.target.closest("a[data-spot]");
+      if (g) { spot = g.dataset.spot; }
+    });
+
+    // helper: points the camera zoom at the center of the given element (or the last clicked link, or the moon)
+    function setOrigin(from)
+    {
+      const r = (from || opener || moon).getBoundingClientRect();
+      cam.style.setProperty("--ox", (r.left + r.width / 2) + "px");
+      cam.style.setProperty("--oy", (r.top + r.height / 2) + "px");
+    }
+
+    // opens the panel that matches the url hash, or goes back to the sky if there isn't one
+    function route()
+    {
       const id = location.hash.slice(1), el = id && document.getElementById(id);
       const panel = el && el.classList.contains("panel") ? el : null;
-      if (panel === current) return;
-      const was = current; current = panel;
-      if (was) was.classList.remove("show");
-      if (panel) {
-        if (!was) { const parent = panel.dataset.parent || panel.id; setOrigin(opener && opener.getAttribute("href") === "#" + parent ? opener : document.querySelector(`#world a[href="#${parent}"]`)); }
-        document.body.classList.add("open"); world.inert = true;
-        panel.classList.add("show"); $(".sheet", panel).scrollTop = 0;
+
+      // already showing this one, nothing to do
+      if (panel === current) { return; }
+
+      // close whatever was open before
+      const was = current;
+      current = panel;
+      if (was) { was.classList.remove("show"); }
+
+      if (panel)
+      {
+        // coming from the sky (not another panel), so zoom toward the star that belongs to this panel
+        if (!was)
+        {
+          const parent = panel.dataset.parent || panel.id;
+          setOrigin(opener && opener.getAttribute("href") === "#" + parent ? opener : document.querySelector(`#world a[href="#${parent}"]`));
+        }
+
+        // dim the sky and lock it, so tab only moves around inside the panel
+        document.body.classList.add("open");
+        world.inert = true;
+
+        // show the panel from the top and update the tab title
+        panel.classList.add("show");
+        $(".sheet", panel).scrollTop = 0;
         document.title = heading(panel).textContent + " | Bhavika Suryawanshi";
+
+        // move focus to the heading once the panel has faded in
         setTimeout(() => heading(panel).focus({ preventScroll: true }), 450);
-        const target = spot && document.getElementById(spot); spot = "";
-        if (target && panel.contains(target)) setTimeout(() => { target.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); target.classList.remove("spot"); void target.offsetWidth; target.classList.add("spot"); }, 350);
-      } else {
-        document.body.classList.remove("open"); world.inert = false;
+
+        // if a skill link sent us here, scroll to that job and flash it
+        const target = spot && document.getElementById(spot);
+        spot = "";
+        if (target && panel.contains(target))
+        {
+          setTimeout(() =>
+          {
+            target.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+
+            // take the class off and put it back so the flash plays again, reading offsetWidth makes that work
+            target.classList.remove("spot");
+            void target.offsetWidth;
+            target.classList.add("spot");
+          }, 350);
+        }
+      }
+      else
+      {
+        // back to the sky
+        document.body.classList.remove("open");
+        world.inert = false;
         document.title = "Bhavika Suryawanshi | Portfolio";
-        if (opener) opener.focus({ preventScroll: true });
+
+        // put focus back on the star that was clicked
+        if (opener) { opener.focus({ preventScroll: true }); }
       }
     }
+
+    // run the router every time the hash changes
     addEventListener("hashchange", route);
+
+    // the x buttons and clicking the dark background both go home
     $$(".close").forEach((b) => b.addEventListener("click", () => { location.hash = "home"; }));
     $("#veil").addEventListener("click", () => { location.hash = "home"; });
-    addEventListener("keydown", (e) => {
-      if (e.key !== "Escape" || !current) return;
+
+    // escape steps back one level: a case study goes to projects, anything else goes home
+    addEventListener("keydown", (e) =>
+    {
+      if (e.key !== "Escape" || !current) { return; }
       location.hash = current.dataset.parent ? current.dataset.parent : "home";
     });
 
-    /* ----- photography + art: a cover that opens into a sideways-scrolling roll ----- */
-    $$(".roll").forEach((roll) => {
+
+    // ============== PHOTO AND ART ROLLS =============== //
+
+    // sets up each roll: a cover that opens into a sideways scrolling strip of pictures
+    $$(".roll").forEach((roll) =>
+    {
       const cover = $(".roll-cover", roll), gallery = $(".roll-gallery", roll), track = $(".roll-track", roll), count = $(".roll-count", roll);
+
+      // every picture in the strip, and helper: pad turns 3 into "03"
       const shots = $$("li", track), pad = (n) => String(n).padStart(2, "0");
+
+      // helper: how far a picture sits from the start of the strip
       const left = (li) => li.offsetLeft - track.offsetLeft;
+
+      // helper: finds which picture is closest to the left edge right now, O(n)
       const at = () => shots.reduce((best, li, i) => Math.abs(left(li) - track.scrollLeft) < Math.abs(left(shots[best]) - track.scrollLeft) ? i : best, 0);
+
+      // updates the "02 / 06" counter
       const show = () => { count.textContent = `${pad(at() + 1)} / ${pad(shots.length)}`; };
-      const toggle = (open) => {
-        cover.hidden = open; gallery.hidden = !open; cover.setAttribute("aria-expanded", open);
-        if (open) { track.scrollLeft = 0; show(); track.focus({ preventScroll: true }); } else cover.focus({ preventScroll: true });
+
+      // switches between the cover and the strip, and moves focus along with it
+      const toggle = (open) =>
+      {
+        cover.hidden = open;
+        gallery.hidden = !open;
+        cover.setAttribute("aria-expanded", open);
+
+        if (open)
+        {
+          // always start at the first picture
+          track.scrollLeft = 0;
+          show();
+          track.focus({ preventScroll: true });
+        }
+        else
+        {
+          cover.focus({ preventScroll: true });
+        }
       };
-      const go = (d) => { const i = Math.max(0, Math.min(shots.length - 1, at() + d)); track.scrollTo({ left: left(shots[i]), behavior: reduce ? "auto" : "smooth" }); };
+
+      // scrolls one picture forward (d = 1) or back (d = -1), stopping at either end
+      const go = (d) =>
+      {
+        const i = Math.max(0, Math.min(shots.length - 1, at() + d));
+        track.scrollTo({ left: left(shots[i]), behavior: reduce ? "auto" : "smooth" });
+      };
+
+      // hook up the buttons, and keep the counter right while scrolling
       cover.addEventListener("click", () => toggle(true));
       $(".roll-back", roll).addEventListener("click", () => toggle(false));
       $(".roll-prev", roll).addEventListener("click", () => go(-1));
@@ -609,20 +1142,47 @@
       track.addEventListener("scroll", show, { passive: true });
     });
 
-    /* ----- snowfall: real Spotify player that starts over when the song ends ----- */
-    window.onSpotifyIframeApiReady = (api) => {
-      api.createController(document.getElementById("spotify-player"), { uri: "spotify:track:4VkEkljlOC5cMbRMhREO5E", width: "100%", height: 80 }, (player) => {
+
+    // ============== SPOTIFY PLAYER =============== //
+
+    // spotify calls this once its script loads. swaps in the real player so snowfall starts over when it ends
+    window.onSpotifyIframeApiReady = (api) =>
+    {
+      api.createController(document.getElementById("spotify-player"), { uri: "spotify:track:4VkEkljlOC5cMbRMhREO5E", width: "100%", height: 80 }, (player) =>
+      {
+        // only loop if the song was actually playing, not if someone paused it
         let playing = false;
-        player.addListener("playback_update", ({ data }) => {
+
+        // checks each playback update and restarts the song when it reaches the end
+        player.addListener("playback_update", ({ data }) =>
+        {
           if (!data.isPaused) { playing = true; return; }
-          if (playing && data.duration && (data.position === 0 || data.position >= data.duration - 1000)) { playing = false; player.seek(0); player.play(); }
+
+          // paused at 0 or in the last second means the song ended on its own, so start it over
+          if (playing && data.duration && (data.position === 0 || data.position >= data.duration - 1000))
+          {
+            playing = false;
+            player.seek(0);
+            player.play();
+          }
         });
       });
     };
 
-    layout(); sizeStars(); route();
-    if (document.fonts) document.fonts.ready.then(layout);
+
+    // ============== START UP =============== //
+
+    // draw the line and the stars, and open a panel if the page loaded with a hash like #about
+    layout();
+    sizeStars();
+    route();
+
+    // draw the line again once fonts load, in case anything shifted
+    if (document.fonts) { document.fonts.ready.then(layout); }
+
   </script>
+
+  <!-- spotify's player api, it calls onSpotifyIframeApiReady above when it's ready -->
   <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
