@@ -12,7 +12,7 @@
 
 **featured work** :
 
-✦ **[NoComparison, UVA MAP Lab & PACT Lab](https://github.com/uvamaplab)**<br>
+✦ **[NoComparison, UVA MAP Lab & PACT Lab](https://nocomparison.uvamaplab.com)**<br>
 full-stack mobile application designed to reduce negative social comparison among youth.
 
 ✦ **[Gerling Touch Lab](https://github.com/GerlingTouchLab)**<br>
